@@ -55,6 +55,12 @@ When [live inspection](/docs/tools/devices#looking-inside-a-service) has looked 
 
 ![A Redis database flagged High risk — open on the LAN with no password](/screenshot-inspector-exposed-db.png)
 
+### Accepting a finding you already know about
+
+Some devices are meant to work the way Netfox flags them: a media player or a smart TV that serves its web page over plain HTTP, a NAS whose admin page has no HTTPS to turn on. In the Risk Inspector, **Accept this risk** sets that one finding aside. It stops counting toward the device's badge, the Overview, the notch and the Security dashboard, and Netfox keeps watching everything else on the device: another port, another rule, the same rule on a different port.
+
+Accepted findings stay listed in the inspector with the day you accepted them and a **Revoke** button, even when the last scan no longer saw them. An acceptance also ends by itself when the finding gets worse: a database you accepted while it asked for a password counts again the moment Netfox finds it open with none. **Mute Alerts**, in the device's menu, is still there for a device whose alerts you don't want at all.
+
 ## Running a scan
 
 ![Netfox Security](/screenshot-security.png)
