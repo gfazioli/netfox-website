@@ -21,7 +21,7 @@ The data controller is **{config.legal.owner}** ({config.legal.brand}), an indep
 - **Your public IP address.** To show the face your network presents to the internet, Netfox asks a public-IP lookup service over HTTPS at launch and when you refresh the Overview. On by default; **Settings → Privacy → Detect public IP** turns it off.
 - **The link check.** While the Overview's link panel is on screen, Netfox pings a public DNS server (1.1.1.1) every 15 seconds to measure the route to the internet. Only ping packets travel. The same switch turns it off.
 - **Update checks.** The app asks this website whether a new version exists, carrying the app's version. The scheduled check runs only after you allow it (the update framework asks you once, on the second launch), and *Check for updates on launch* is off by default; see [Settings → Updates](/docs/settings#updates). A new version's notes come from this website and its download from GitHub.
-- **The support window.** It opens at launch unless you turn it off (see [Settings → General](/docs/settings#support-window)), and in About. It shows a sponsor's picture, which is loaded from GitHub.
+- **The support window.** About opens by itself at launch once when its sponsors or suggested apps change (see [Settings → About](/docs/settings#at-launch)), and whenever you open it. It shows a sponsor's picture, which is loaded from GitHub.
 
 Nothing else leaves your network. Netfox has no analytics, no crash reporter and no remote configuration, and its device-vendor database is built into the app rather than looked up online.
 
