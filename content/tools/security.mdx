@@ -49,7 +49,7 @@ Once a device has been probed, it earns a coloured badge:
 
 Click the badge to open the **Risk Inspector** — a plain-English explanation of every finding, including which port it's on and what to do about it. No security jargon.
 
-![Risk Inspector explaining an HTTP-without-HTTPS finding](/screenshot-risk-inspector.png)
+![The Risk Inspector on a printer: FTP exposed still counts, and HTTP without HTTPS sits under Accepted with the day it was accepted](/screenshot-risk-inspector.png)
 
 When [live inspection](/docs/tools/devices#looking-inside-a-service) has looked inside a flagged service, the finding gets sharper still. A database port isn't just "open" — Netfox tells you whether it actually answered **with no password**, turning a generic warning into a confirmed exposure. Turn on **Inspect services on demand** and then **Inspect automatically during scans** (Settings → Privacy, both off by default) and that check runs as part of the sweep, so a wide-open database is flagged the moment it's seen.
 
