@@ -9,11 +9,14 @@ import { PROMPT_OPEN_ATTRIBUTE } from './prompt-open';
 
 /**
  * The newsletter prompt's dialog, in a chunk of its own: `NewsletterModal`
- * loads it only when the prompt opens, and it opens as it mounts. Imported
- * with the page, Mantine's Modal (its transition, focus trap and scroll lock)
- * was 18 KiB of script on every page of the site (Lighthouse, local production
- * build, 2026-10-19), for a dialog most visits never open and a visitor who
- * has closed it does not see again for twelve hours.
+ * loads it only when the prompt opens, and it opens as it mounts. Under
+ * Nextra, Mantine's Modal (its transition, focus trap and scroll lock)
+ * imported with the page was 18 KiB of script on every page (netfox.app,
+ * Lighthouse, local production build, 2026-10-19). On the docs engine the
+ * header's search (`SpotlightRoot` is a Modal) ships it to every page anyway,
+ * so the chunk holds only the prompt's own content: findergit.app transferred
+ * the same bytes with and without it (2026-11-28). It stays split so that
+ * findergit.app and netfox.app keep one prompt.
  *
  * The Goodies first, as the promotion (`GoodiesCallToAction`), and the
  * newsletter under them, quiet: except on the shop's own pages, where the
@@ -25,8 +28,9 @@ export default function PromptDialog({ onClose }: { onClose: () => void }) {
   // nothing to play, and the prompt would appear without its pop. No portal
   // for the same reason: a portal draws nothing until its own effect has run,
   // the same effect pass as this one, so the transition first rendered open
-  // (measured in Chrome: scale 1 from the first frame, against findergit.app's
-  // 0.9). The prompt is mounted at the end of <body> already.
+  // (measured in Chrome on netfox.app: scale 1 from the first frame, against
+  // 0.9 with the dialog imported up front). The prompt is mounted at the end
+  // of <body> already.
   const [opened, setOpened] = useState(false);
   useEffect(() => setOpened(true), []);
   // Read as it opens and kept: the link to the shop closes the prompt as it
