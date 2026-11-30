@@ -47,9 +47,9 @@ Once a device has been probed, it earns a coloured badge:
 - 🟡 **Medium risk** — at least one finding worth knowing about (an HTTP-only admin page, Remote Desktop listening)
 - 🔴 **High risk** — something you should fix soon (Telnet or plain-text FTP open, a database port reachable from the LAN)
 
-Click the badge to open the **Risk Inspector** — a plain-English explanation of every finding, including which port it's on and what to do about it. No security jargon.
+Click the badge, or right-click the device and choose **Review Risks…**, to open the **Risk Inspector** — a plain-English explanation of every finding, including which port it's on and what to do about it. No security jargon.
 
-![The Risk Inspector on a printer: FTP exposed still counts, and HTTP without HTTPS sits under Accepted with the day it was accepted](/screenshot-risk-inspector.png)
+![The Risk Inspector on a printer: FTP exposed still counts, with its Accept this risk button, and HTTP without HTTPS sits under Accepted with the day it was accepted and a Revoke button](/screenshot-risk-inspector.png)
 
 When [live inspection](/docs/tools/devices#looking-inside-a-service) has looked inside a flagged service, the finding gets sharper still. A database port isn't just "open" — Netfox tells you whether it actually answered **with no password**, turning a generic warning into a confirmed exposure. Turn on **Inspect services on demand** and then **Inspect automatically during scans** (Settings → Privacy, both off by default) and that check runs as part of the sweep, so a wide-open database is flagged the moment it's seen.
 
@@ -60,6 +60,10 @@ When [live inspection](/docs/tools/devices#looking-inside-a-service) has looked 
 Some devices are meant to work the way Netfox flags them: a media player or a smart TV that serves its web page over plain HTTP, a NAS whose admin page has no HTTPS to turn on. In the Risk Inspector, **Accept this risk** sets that one finding aside. It stops counting toward the device's badge, the Overview, the notch and the Security dashboard, and Netfox keeps watching everything else on the device: another port, another rule, the same rule on a different port.
 
 Accepted findings stay listed in the inspector with the day you accepted them and a **Revoke** button, even when the last scan no longer saw them. An acceptance also ends by itself when the finding gets worse: a database you accepted while it asked for a password counts again the moment Netfox finds it open with none. **Mute Alerts**, in the device's menu, is still there for a device whose alerts you don't want at all.
+
+A device whose only findings you accepted no longer reads like a clean one. Its detail says how many you accepted beside the risk badge, its row in the Security dashboard says it too, and the Overview's risk card counts the devices with accepted risks.
+
+In [Demo Mode](/docs/settings#demo-mode), **Accept this risk** and **Revoke** work as well, in memory only: nothing is saved, and leaving Demo Mode puts every device back as it was.
 
 ## Running a scan
 

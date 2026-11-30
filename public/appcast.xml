@@ -14,6 +14,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     -->
     <!-- release.sh inserts new <item> entries right below this marker -->
 <item>
+            <title>Version 0.58.0</title>
+            <pubDate>Mon, 30 Nov 2026 11:21:14 +0000</pubDate>
+            <sparkle:version>1119</sparkle:version>
+            <sparkle:shortVersionString>0.58.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink sparkle:edSignature="Drl3roGy1wfrEL4aznJbjFrO2O99R03ZkgpnPJQmeE9ce3Wm9KD51AXk2H7zsKZa+WwTyRTGJXmV7WEJhygdDw==" sparkle:length="3383">https://netfox.app/release-notes/0.58.0.html</sparkle:releaseNotesLink>
+            <enclosure
+                url="https://github.com/gfazioli/netfox-website/releases/download/v0.58.0/Netfox-0.58.0.dmg"
+                sparkle:edSignature="pzFMyER4v+dwy3B2qTlXgWnqgpq1OO2wwcecDhJ0zfh4/IeQTpqdsXm75xluwsSOwCg3I7+wT7b25/Vn3Ys8AQ==" length="17398922"
+                type="application/octet-stream" />
+        </item>
+
+<item>
             <title>Version 0.57.0</title>
             <pubDate>Sat, 28 Nov 2026 19:08:32 +0000</pubDate>
             <sparkle:version>1111</sparkle:version>
@@ -847,6 +860,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 9IsgFRii8oY+vClxHta/UjR/+k8EUh7J0VBD27AkvxDdOT/W1GvKKrynBsoOufjCHrqcsBJGaXP76wX0evEABQ==
-length: 60609
+edSignature: YAwhS6dC/erkUWJGcvgQrMrAbU0ufs8vlFCtP1DqIF8WbHic4XE1ai2GRZ5lBHfHvuHujAtfNRqjwtkb+CJcCw==
+length: 61515
 -->
