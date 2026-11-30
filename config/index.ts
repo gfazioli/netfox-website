@@ -118,7 +118,7 @@ export default {
     defaultLanguage: 'en',
   },
   app: {
-    version: '0.58.0',
+    version: '0.59.0',
     // Publication date of `version`, UTC, written by release.sh next to the
     // version itself. It is the OFFLINE FALLBACK for the homepage release
     // strip: the live date and the release count come from the GitHub

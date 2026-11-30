@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netfox 0.59.0 — Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #f76707;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Netfox 0.59.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>Netfox 0.59.0 reads an SSH server's host key.</p>
+<h2>What's new</h2>
+<ul>
+<li><strong>The SSH host key, from its port</strong>: in a device's Ports, open an SSH port and choose <strong>Read the SSH host key</strong>. Netfox shows the key's type, its SHA-256 fingerprint exactly as <code class="notranslate">ssh-keygen -l</code> prints it, with a button to copy it, and the key exchange the two ends agreed on. The first time you <code class="notranslate">ssh</code> into that device, that is the fingerprint to compare. It needs Live service inspection (Settings → Privacy), and the card stays hidden in Demo Mode.</li>
+<li><strong>Old algorithms, named</strong>: when a server still offers algorithms OpenSSH no longer enables (key exchanges built on SHA-1, the <code class="notranslate">ssh-rsa</code> and <code class="notranslate">ssh-dss</code> host keys, CBC and RC4 ciphers, MD5 and shortened MACs), the card lists them by kind. A server that shares no key exchange with Netfox still gets that list, with a line saying why there is no fingerprint; one that stops halfway says a new read may get it.</li>
+<li><strong>Nothing that logs in</strong>: the read stops at the server's first answer. Netfox sends no user name and no password, and makes no login attempt.</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>In Dutch, the offer to move Netfox into the Applications folder now calls the folder Apps, the name macOS 27 gives it.</li>
+<li>In German, Spanish and French, the sentences that send you to Settings → Privacy now name the tab the way Settings shows it.</li>
+</ul>
+<h2>Under the hood</h2>
+<ul>
+<li>The read runs an SSH key exchange (curve25519-sha256, or ecdh-sha2-nistp256) as far as the server's reply, parses the host key from it and hangs up: no NEWKEYS, no authentication, no signature check, like <code class="notranslate">ssh-keyscan</code>. Every packet is bounded by the protocol's 35,000-byte limit, the conversation by 64 KiB and 3 seconds.</li>
+<li>The shared interface library moves to 0.4.1.</li>
+</ul>
+</body>
+</html>
