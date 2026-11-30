@@ -357,6 +357,30 @@ Both questions are the opening line of an ordinary file-sharing conversation, th
 
 The file-sharing card is hidden in [Demo Mode](/docs/settings#demo-mode). It never shows a name — but *this machine still answers SMB 1* is a fact about a real device on a real network, which is exactly what Demo Mode is there to keep off a screen.
 
+### Reading an SSH port
+
+Port 22 is SSH: remote login to a NAS, a Raspberry Pi, a router, another Mac with Remote Login on. Every SSH server holds a **host key**, and its fingerprint is how you know, the first time you connect, that you are talking to that machine and not to something pretending to be it. The Overview tab gains a **Read the SSH host key** button for that port, behind the same Live inspection switch.
+
+What comes back:
+
+- **Key type**: the kind of key, `ssh-ed25519` on anything current, an `ecdsa-sha2-…` key, or `ssh-rsa` with its size in bits.
+- **Fingerprint**: the key's SHA-256 fingerprint, written exactly the way `ssh-keygen -l` prints it, with a **Copy fingerprint** button. The first time you `ssh` into that device, your Mac asks you to confirm a fingerprint: this is the one to compare it with.
+- **Key exchange**: how the two ends agreed on a key for this one connection.
+
+A server can hold several host keys, one of each type. Netfox asks for the newest kind first, in the order a current Mac's `ssh` does, and the card says the fingerprint is the key the server offered first.
+
+One more thing gets named:
+
+**It still offers algorithms OpenSSH turns off by default.** Before anything else, an SSH server lists every algorithm it is willing to use. When that list still carries ones OpenSSH no longer enables (key exchanges built on SHA-1, the `ssh-rsa` and `ssh-dss` host keys, CBC and RC4 ciphers, MD5 and shortened MACs), the card lists them by kind. A current Mac won't pick them, but a server that still offers them hasn't had its configuration looked at in a while, and turning them off is a setting on the server.
+
+An old server whose list shares nothing with what Netfox speaks (a router running a small SSH server that only knows the oldest key exchanges) still gets its list read and its old algorithms named. There is just no fingerprint to show, and the card says why.
+
+<Callout type="info">
+The read stops at the server's first answer. Netfox introduces itself as `SSH-2.0-Netfox`, sends a throwaway key, reads the host key and hangs up: no user name, no password, no login attempt. Like `ssh-keyscan`, it reports the key the server presents without checking the server's signature over it.
+</Callout>
+
+The SSH card is hidden in [Demo Mode](/docs/settings#demo-mode): a fingerprint identifies one real machine, which is what Demo Mode keeps off a screen.
+
 ## Local Services — what's listening on your own Mac
 
 Select **This Mac** in the device list and you get a tab no other device has: **Local Services**.
