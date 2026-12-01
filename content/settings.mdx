@@ -85,6 +85,12 @@ Netfox can raise six kinds of alert. Each one has its own toggle so you can mute
 
 - **Notify when a new service is identified** — fires when a service shows up on a device that didn't have it before. Lower-noise than the raw port-open alert because it groups by service identity rather than port number.
 
+### VPN tunnel
+
+- **Notify when the VPN tunnel drops** — fires when a VPN tunnel this Mac had up goes down and stays down. Netfox reads this Mac's interfaces every fifteen seconds and believes a drop only once the tunnel has been gone for half a minute, longer than a network switch takes a client to reconnect, and not in the minute and a half after the Mac wakes, when every tunnel comes back by itself. One alert per drop; once a tunnel is back, it is watched again.
+- **Off by default**: the VPN chip already shows the tunnel, and a drop looks the same as you switching the VPN off, so the alert would also speak every time you did. Nothing leaves the Mac to watch it.
+- **What it cannot see.** A VPN client that keeps its tunnel interface up while it reconnects (OpenVPN's `persist-tun`, which Tunnelblick uses) looks connected the whole time. Traffic then goes into the dead tunnel rather than around it, so nothing leaks, but no alert fires either.
+
 ### System notifications
 
 - **Open Notifications Settings…** — opens **System Settings → Notifications → Netfox**. Netfox uses the macOS notification center to surface alerts when the app is in the background. Grant *Allow* once and banners deliver directly; revoke any time from System Settings.
