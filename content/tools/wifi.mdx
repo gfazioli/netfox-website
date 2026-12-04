@@ -92,6 +92,8 @@ For the network you're connected to, the panel answers that in a sentence rather
 
 Beside the sentence are the three numbers behind it: how many networks share your spectrum, how many are **close enough in strength to compete** for airtime, and your SNR.
 
+<Tutorial n={9} />
+
 The middle one decides most verdicts, and it is not the same as the first: three competing neighbours make the channel busy, and so does a single overlapping network stronger than yours. An access point 25 dB below yours overlaps your spectrum on paper but does not raise the channel's energy enough to hold you off — so counting it would call a good link crowded. Netfox counts a neighbour as competing when it is within 15 dB of your own signal, a figure measured against a real dense environment rather than picked: on a network with 33 access points visible at 5 GHz and a median of −85 dBm against a −58 dBm link, the count sat flat at 2 up to 15 dB and jumped to 11 by 25 dB.
 
 When a materially quieter channel exists, Netfox names it.
