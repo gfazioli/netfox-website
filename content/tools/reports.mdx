@@ -1,0 +1,115 @@
+---
+title: "Network Reports"
+description: "A week, a month or any run of days on your network in one report: new devices, returns, port changes and new risks, saved on your Mac, exported as PDF or CSV."
+---
+
+import { Callout } from '@/components/docs';
+
+# Network Reports
+
+The rest of Netfox tells you what is happening now. A network report tells you what happened: over a week, a month or any run of days you pick, which devices joined, which came back after a long absence, which ports opened or closed, and what became a risk. It is a record you keep on your Mac, read again months later, and hand to someone else as a PDF or a spreadsheet.
+
+![The Network Reports window](/screenshot-network-reports.png)
+
+<MascotNote side="right" pointing label="Tip">
+
+**Last week, without asking.** Set **Settings → Alerts → Make a report** to **Every week**, and each time a week ends Netfox writes its report and sends a notification that opens it.
+
+</MascotNote>
+
+## Opening the reports
+
+The reports have a window of their own, so one can stay open beside whatever tool you are using. Open it from:
+
+- **View → Network Reports…**, or <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>R</Kbd>
+- **Open Network Reports…** in **Settings → Alerts**
+- a report's notification, which opens on the report it announces
+
+## The window
+
+The sidebar lists:
+
+- **In progress** — **This week** and **This month**, the periods still running. They are made again each time you look at them and never saved: half a week is not a record yet.
+- **Not saved** — a report Netfox made and could not keep, shown until you close the window (see [Demo Mode](#demo-mode)).
+- **Weeks**, **Months** and **Custom** — the saved reports, newest first. Each row sums up its period in a line, *2 new devices · 7 port changes*, or **Quiet**, with a shield and a count when new risks emerged.
+
+Select a report and it opens on the right, laid out as the PDF prints it.
+
+## What a report holds
+
+At the top, the period and what the report says first: **N new risks to look at**, **Changes, no new risks**, or **A quiet week** (**A quiet month**). Under it, how many devices are at medium or high risk, **At risk right now** on a report in progress and **At risk when this report was made** on a saved one, and an **Activity by day** strip with one bar per day of the period.
+
+Then five figures, each with a card that lists its entries:
+
+| Section | What it lists |
+|---|---|
+| **New devices** | Devices seen for the first time in the period. A machine you already know that adds a connection, its cable after its Wi-Fi, is not a new device |
+| **Came back** | Devices that returned after being away at least as long as your return threshold (**Settings → Alerts**, 7 days unless you changed it), with how long each was away |
+| **Port changes** | By device: each port that opened, closed or stopped answering, and when |
+| **New risks** | Under **Risks that emerged**: a new device whose first scan found a risky service open, or a port that opened with a finding of its own, such as Telnet, FTP, a database or Remote Desktop. A finding you had already accepted in the [Risk Inspector](/docs/tools/security#risk-badges) is no new risk |
+| **Other alerts** | The alerts the sections above do not already tell: a service identified, a server left running on this Mac, a VPN tunnel that went down |
+
+The **Risk posture** card closes the report: every device at medium or high risk when it was made, with the findings that put it there.
+
+If Netfox has no history for the start of the period (it was installed later, or the activity history was cleared), the report says **History starts on** that day and counts only the days it has, rather than calling the period quiet.
+
+## Weeks, months and custom ranges
+
+- A **week** starts on the day your region starts it: Monday in Italy, Sunday in the US, as set in **System Settings → General → Language & Region**.
+- A **month** is a calendar month. Weeks and months always follow the Gregorian calendar, whatever calendar your Mac displays, so a report called November covers November.
+- A **custom range** is any run of whole days, up to yesterday.
+
+A saved report keeps the dates it was made with. Change your region later, or open it in another time zone, and a saved week still covers the same seven days.
+
+## Making one yourself
+
+**New Report** in the toolbar offers **Last Week**, **Last Month** and **Custom Range…**. Each appears only when Netfox has history reaching into that period; with less than a whole day of history the button is disabled and says why.
+
+**Custom Range…** asks for **From** and **To**, offers **Last 7 Days**, **Last 30 Days** and **All History** as far as the history allows, and says how far back it goes. **Make Report** saves it under **Custom**.
+
+A period that already has a saved report is never made again: asking for it opens the saved one. Remaking it from whatever history is left would overwrite the record with less.
+
+## On a schedule
+
+In **Settings → Alerts**, under **Network reports**, **Make a report** offers **Never** (the default), **Every week**, **Every month** and **Every week and every month**.
+
+Netfox checks when it starts and then every hour. Once a week or a month has ended, the next check makes and saves its report, so a period that ends while your Mac sleeps or Netfox is closed arrives at the first check after. Only the latest week and the latest month are made, never a backlog of every period missed. Picking a schedule makes the last complete period's report straight away. The schedule never makes again a report you deleted, nor one for a period Netfox has no history for.
+
+**Notify when a report is ready**, on by default and shown once a schedule is set, posts *Your weekly network report is ready* (or monthly) with what happened, new risks first, or that nothing did. Click it to open the report. With no saved report and no schedule, the sidebar offers **Set a Schedule…**, which takes you to the setting.
+
+## How long the history reaches
+
+A report is made from the activity history, which keeps each device's timeline for 62 days: enough for a whole month's report however the month falls, and for a custom range up to two months back. After updating from an older version, the history first reaches back 30 days and grows from there. Alerts are kept for 90 days.
+
+A saved report carries every fact it shows, so it stays readable long after the history it was made from is gone, and clearing the activity history leaves it alone. It stays on this Mac until you delete it: select it and click **Delete this report** in the toolbar, or right-click it and choose **Delete Report…**. **Forget All Devices**, in **Settings → Privacy**, deletes every saved report too, because reports name your devices.
+
+## Export
+
+From **Export** in the toolbar, or by right-clicking a saved report:
+
+- **Export as PDF…** — the report as a document: text you can select and search, sharp at any zoom, on A4 or US Letter as your region uses. Page breaks never strand a heading, and a section that runs onto a new page repeats its heading there.
+- **Export as CSV…** — every entry of the report in one table, in time order, followed by the devices at risk, with the columns **Date**, **Event**, **Device**, **Kind**, **Vendor**, **IPv4**, **MAC**, **Detail** and **Severity**. Dates carry their time-zone offset, accented names survive the trip into Excel, Numbers and LibreOffice, and a cell that starts like a formula stays text.
+
+Files are named for their period, `Netfox report 2026-11-23 to 2026-11-29` or `Netfox report 2026-11`, so a folder of reports sorts by date; a report in progress gets *so far* at the end.
+
+## Anonymized reports
+
+**Anonymize Names and Addresses**, at the bottom of the **Export** menu, masks the report on screen and in everything you export, for when it goes to someone else:
+
+- each device becomes its kind and a number, `Router #3`, numbered as Demo Mode numbers it
+- a MAC address keeps the maker's half, `38:F9:D3:**:**:**`
+- an IPv6 address keeps only its first group
+- what a service announces about itself, and the name of a process holding a port, are left out
+- IPv4 addresses stay: a private address means nothing outside your network
+
+The saved report itself is never masked. Masking happens when a report is shown or exported, so one saved report can go out either way, and an anonymized file's name ends in *(anonymized)*.
+
+## Demo Mode
+
+With [Demo Mode](/docs/settings#demo-mode) on, every report is anonymized, on screen and in every export, whatever the toggle says.
+
+With **Include sample data when masking** on as well, the reports come from the invented alerts and ports, so Netfox shows them and keeps none: a report you make lands under **Not saved**, and the schedule waits until the sample data is off.
+
+<Callout type="info">
+Reports are made on your Mac from what Netfox has already recorded, and stay there. Nothing is sent anywhere to make, schedule or export one.
+</Callout>

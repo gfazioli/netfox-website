@@ -88,6 +88,8 @@ Every device Netfox currently knows about. This Mac sits at the top, then online
 
 Search box filters by hostname, IP, or MAC. The status filter pill at the top scopes the list to *All / Online / Offline* without clearing the search.
 
+In a wide window, the **List** / **Map** switch in the toolbar draws the same devices as a [map of your network](/docs/tools/devices#list-and-map), each line saying how its connection is known.
+
 ### Detail panel (right)
 
 Shows the selected device:
@@ -134,7 +136,7 @@ Open Settings with <Kbd>⌘</Kbd> <Kbd>,</Kbd> or from the menu **Netfox → Set
 - **General** — menu bar icon style, festive decorations, Open at Login
 - **Notch** — the HUD under the notch, on a Mac that has one
 - **Updates** — controls for the auto-update flow (check on launch, scheduled background checks, manual *Check for Updates Now…*)
-- **Alerts** — toggles for the six alert kinds, plus a link to **System Settings → Notifications**
+- **Alerts** — toggles for the alert kinds, the [network report](/docs/tools/reports) schedule, plus a link to **System Settings → Notifications**
 - **Security** — auto-probe schedule (off by default) and your custom ports list
 - **Privacy** — public IP discovery, service identification and inspection, plus wipe rows for device history, port history, alerts and tags
 - **Integrations** — the opt-in Prometheus metrics endpoint
@@ -169,6 +171,7 @@ The whole experience arrives localized: the five tools, Settings, the menu bar p
 
 - <Kbd>⌘</Kbd> <Kbd>R</Kbd> or the toolbar refresh button forces every discovery provider to emit immediately. On macOS 27 you can also pull a tool's view down to refresh it: [what the pull does in each tool](/docs/tools/overview#pull-to-refresh)
 - <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>A</Kbd> opens **Alert History** — the persistent log of every alert Netfox has ever raised
+- <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>R</Kbd> opens **Network Reports** — what happened on your network this week, this month, or in any period you saved
 - <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd> toggles **Demo Mode** — masks names, MACs, IPv6, and SSIDs in the UI so screenshots are safe to share
 - <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>P</Kbd> runs a **port probe** on the currently selected device
 - <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>M</Kbd> toggles **Advanced Mode** — adds the MAC to each sidebar row and surfaces the Engine ID + absolute timestamps in the detail panel

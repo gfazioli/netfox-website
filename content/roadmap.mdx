@@ -20,6 +20,8 @@ Netfox **{config.app.version}** is live. The current build covers:
 
 - **Discovery & history** — every device you've ever had on the network is remembered with a timeline, discovered across multiple protocols. The timeline now records **port-state changes** too, so you can see when a service appeared or went away. Discovery also **asks** now, not only listens: sweeping a range of addresses sends one echo request to each, so a device that is powered on, silent and has never talked to your Mac stops being invisible by construction — and the range doubles as a scope, so setting it to two addresses shows you those two devices and nothing else. A machine with several connections, such as a Mac on a cable and on Wi-Fi, is **one row**, with the others in its details. If macOS keeps Netfox off your local network, a bar over Devices and Security says so and opens the setting that lets it back in.
 - **Alerts** — new devices, returning devices, risky arrivals, port changes, new services, and a server left running on your own Mac after whatever started it has exited. Inbox + history + per-device mute, the port-opened alert can optionally include your own Mac, and a server you left running on purpose is one you say so for once.
+- **Network map** — Devices draws your network as well as listing it: the router at the centre, every device on a ray of its own, and each line saying how its connection is known, from measured to not known at all, so an assumption never looks like a fact. Where nothing settles a line the map asks, and a cable or Wi-Fi answer completes it.
+- **Network reports** — a week, a month or any run of days in one report: who joined, who came back, which ports changed, what became a risk and which devices are still at risk. Made on a schedule or on request, kept on your Mac after the history behind them is gone, and exported as PDF or CSV, anonymized when it goes to someone else.
 - **Security** — port probe + risk badges, network-wide Smart Scan, Risk Inspector (where a finding you already know about can be accepted, counted apart on every surface and revoked at any time), scheduled scans, user-defined **custom ports** (now a tidy list editor), and an opt-in **Full Scan** that sweeps a wider port range on any device, with live progress.
 - **Public IP & VPN awareness** — shows your network's outward face and whether traffic is tunnelled.
 - **Demo Mode** — a one-keystroke privacy mask for screenshots and demos.
@@ -47,7 +49,7 @@ Modules land in this order. The version each ships in is whatever's current when
 Past the bandwidth monitor the plan is intentionally less specific. Likely directions:
 
 - **Threat intelligence** — cross-referencing devices and traffic against public reputation feeds, with the privileged helper doing the heavy lifting.
-- **Topology view** — a graph of how devices reach each other (router, mesh nodes, switches), surfaced once the helper has enough signal to draw it reliably.
+- **Topology view** — the map of how each device is attached is [already in Devices](/docs/tools/devices#list-and-map); what it cannot show yet is who talks to whom. That needs the privileged helper to see the traffic, and arrives once it has enough signal to draw it reliably.
 - **Polish & 1.0** — by the time the modules above are stable, we'll know what the 1.0 release should look like and what tradeoffs it should make.
 
 ## Feedback shapes the order

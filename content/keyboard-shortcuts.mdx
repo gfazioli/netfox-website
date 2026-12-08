@@ -1,13 +1,13 @@
 ---
 title: "Keyboard Shortcuts"
-description: "Every Netfox keyboard shortcut: switch tools, refresh, probe ports, open alert history, and toggle Demo and Advanced mode."
+description: "Every Netfox keyboard shortcut: switch tools, refresh, probe ports, open alert history and network reports, move around the map, toggle Demo Mode."
 ---
 
 import { Callout } from '@/components/docs';
 
 # Keyboard Shortcuts
 
-Netfox keeps the keyboard surface small on purpose — most discovery happens passively, so there's not much you need to trigger by hand. Every shortcut below either switches tools, opens a window, flips an app-wide mode, refreshes the device list, or moves through the releases in the Release Notes window.
+Netfox keeps the keyboard surface small on purpose — most discovery happens passively, so there's not much you need to trigger by hand. Every shortcut below either switches tools, opens a window, flips an app-wide mode, refreshes the device list, moves around the network map, or moves through the releases in the Release Notes window.
 
 <MascotNote side="right" pointing label="Tip">
 
@@ -32,6 +32,7 @@ The five tools in the left sidebar each carry a number, in display order:
 <ShortcutsTable shortcuts={[
   { keys: ['⌘', 'R'], action: 'Refresh — rescan the devices now; in Wi-Fi, scan for networks now' },
   { keys: ['⌘', '⇧', 'A'], action: 'Open Alert History — the persistent log of every alert Netfox has raised' },
+  { keys: ['⌘', '⇧', 'R'], action: 'Open Network Reports — the week and the month so far, and every saved report' },
   { keys: ['⌘', '⇧', 'P'], action: 'Probe Ports — run a security scan on the currently selected device' },
   { keys: ['⌘', '⇧', 'D'], action: 'Toggle Demo Mode — masks names, MACs, IPv6, and SSIDs for safe screenshots' },
   { keys: ['⌘', '⇧', 'M'], action: 'Toggle Advanced Mode — adds MAC to the sidebar, Engine ID + absolute timestamps to the detail panel' },
@@ -40,6 +41,25 @@ The five tools in the left sidebar each carry a number, in display order:
 <Callout type="info">
 On macOS 27 you can also pull a tool's view down to refresh it, as in Mail. What the pull does depends on the tool: see [Overview → Pull to refresh](/docs/tools/overview#pull-to-refresh).
 </Callout>
+
+## Network map
+
+In **Devices** with **Map** chosen, the map takes the keyboard as soon as it appears. See [Devices → List and map](/docs/tools/devices#list-and-map).
+
+<ShortcutsTable shortcuts={[
+  { keys: ['⌘', '+'], action: 'Zoom in' },
+  { keys: ['⌘', '−'], action: 'Zoom out' },
+  { keys: ['⌘', '0'], action: 'Fit the map to the pane' },
+  { keys: ['←'], action: 'The previous device around the router' },
+  { keys: ['→'], action: 'The next device around the router' },
+  { keys: ['↑'], action: 'Up to the router' },
+  { keys: ['↓'], action: 'Down from the router to its first device' },
+  { keys: ['Home'], action: 'Select the router' },
+  { keys: ['End'], action: 'Select the first device not on this network' },
+  { keys: ['Space'], action: 'Show or hide how the selected device is connected' },
+  { keys: ['Return'], action: "Open the selected device's details" },
+  { keys: ['Esc'], action: 'Close the popover, then the details' },
+]} />
 
 ## Search
 

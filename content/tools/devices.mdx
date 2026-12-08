@@ -102,6 +102,38 @@ The bell in the toolbar carries a count of unread alerts. Click to open the inbo
 
 <Tutorial n={7} />
 
+## List and map
+
+When the window is wide enough to show the list and the detail side by side, a **List** / **Map** switch sits in the Devices toolbar. **Map** draws the same devices as a picture of your network. Your choice is remembered; in a narrower window Devices shows the list, and the map comes back when the window grows.
+
+![The network map in Devices](/screenshot-devices-map.png)
+
+### Reading the map
+
+Your router sits at the centre and every device gets a ray of its own, This Mac included, so no line runs behind another device. Where a device sits depends on the device alone, never on whether it is online or what it is called, so the map does not rearrange itself as devices come and go. A lit disc is online, a hollow one offline. If no device on the list is the router, the centre reads **Router not seen**. Devices whose address is outside your network, on another subnet or behind a VPN, are listed under **Not on this network** and not placed.
+
+Each line says how that device's connection is known, three ways at once:
+
+| Signal | What it says |
+|---|---|
+| **The dash**: how sure | Solid: **Measured, or the device says so**. Solid with a small diamond: **You said so**. Dashed: **Inferred**, a hint such as a private Wi-Fi address. Dotted: **Not known** |
+| **The weight**: what it runs over | A thick line is a cable, a thin one Wi-Fi, and the badge on the device says the same |
+| **The colour**: the Wi-Fi band | 2.4, 5 or 6 GHz, each in its own colour, only where the band is measured, which today means This Mac's own Wi-Fi. Every other line stays white |
+
+A line is as long as what Netfox knows. A fact, measured, said by the device or said by you, draws a full line toward the router; a hint or nothing draws only a short tail from the device. **An assumption never looks like a fact**: even a full line stops at a ring around the router instead of touching it, because nothing on the network says what each device is connected through, so the router is assumed. The legend, **How each line is known**, counts the lines of each kind on the map now.
+
+A search, the status filter or a range dims the devices outside it rather than removing them, so nothing moves.
+
+### Why a line looks the way it does
+
+Click a line, select a device and press <Kbd>Space</Kbd>, or right-click a device and choose **Explain Connection**. A popover says how each of the device's connections is known, in one sentence each: *This Mac reports a cable link at 1 Gb/s*, *The device itself says it is on a cable*, *It uses a private address, which phones, tablets and laptops do on Wi-Fi. That is a hint, not proof.* A connection Netfox does not see at the moment is marked **Not seen now**.
+
+Where nothing settles a connection, the popover asks **Do you know how it is connected?** and offers **Cable** and **Wi-Fi**. Your answer is saved as the connection in that device's [tag](#tagging): its line becomes a full, solid line with the diamond of **You said so**, at the weight of a cable or of Wi-Fi, and the list row and the detail's [Network](#network) section show the same icon a tag gives. The answer belongs to that one connection, so a machine on both cable and Wi-Fi is asked about each, and an answer changes its own line and no other. **More…** and **Tell Netfox…** in the popover open the tag itself; **Edit Tag…** or **Remove Tag** changes or takes back an answer. This Mac is never asked: its links are measured.
+
+### Moving around the map
+
+Click a device to open its details beside the map, or in its place when the window is narrow. Zoom with the **−**, **Fit** and **+** buttons, a pinch, or <Kbd>⌘</Kbd> <Kbd>+</Kbd>, <Kbd>⌘</Kbd> <Kbd>−</Kbd> and <Kbd>⌘</Kbd> <Kbd>0</Kbd>. The map takes the keyboard as soon as it appears: the arrow keys move from device to device, left and right around the router, up to the router and down from it; <Kbd>Home</Kbd> selects the router and <Kbd>End</Kbd> the first device not on this network; <Kbd>Return</Kbd> opens the details, and <Kbd>Esc</Kbd> closes the popover, then the details. Switching between List and Map keeps the selected device in sight.
+
 ## The detail panel
 
 <Tutorial n={4} />
@@ -451,6 +483,7 @@ Right-click any row in the device list:
 | **Probe This Device** | Sends an ICMP echo and refreshes online state immediately |
 | **Probe Ports** | Runs the [Security](/docs/tools/security) port scan against this device only; **Cancel Port Scan** while one is running |
 | **Refresh All** | Asks every discovery source for a fresh pass, as <Kbd>⌘</Kbd> <Kbd>R</Kbd> does |
+| **Explain Connection** | On the [map](#list-and-map) only: opens the popover that says how the device's line is known; not on the router |
 | **Add Tag…** | Opens a sheet to assign a custom name, kind and connection (overrides the name, icon and connection the device shows); **Edit Tag…** once it has one |
 | **Remove Tag** | Drops the whole tag (name, kind, connection and mute), so the device shows what the network reports again and its alerts come back |
 | **Review Risks…** | Opens the device's [Risk Inspector](/docs/tools/security#risk-badges), the one place to accept a finding or revoke it; shown only on a device with a finding or an accepted one |
@@ -464,7 +497,7 @@ Click **Add Tag…** on a device whose hostname is meaningless ("Espressif Inc."
 
 - A custom name — replaces hostname everywhere in the UI
 - A custom kind — overrides the auto-detected device kind
-- A connection — Ethernet or Wi-Fi, for a device the network cannot tell you about, such as a mesh repeater on a cable; the row then shows the cable or Wi-Fi icon, and the detail's Network section says the same
+- A connection — Ethernet or Wi-Fi, for a device the network cannot tell you about, such as a mesh repeater on a cable; the row then shows the cable or Wi-Fi icon, and the detail's Network section says the same. On the map, answering **Cable** or **Wi-Fi** in a line's popover sets this for you: see [Why a line looks the way it does](#why-a-line-looks-the-way-it-does)
 
 Muting is a separate item in the device's context menu, **Mute Alerts**, kept with the tag. Tags survive across launches and are masked when [Demo Mode](/docs/settings#demo-mode) is on. Wipe them from **Settings → Privacy → Clear custom tags** if you ever want a fresh slate.
 
@@ -476,7 +509,7 @@ The detail panel's **History** tab shows the most recent transitions inline, wit
 
 Click *View Full History…* to open the per-device history sheet:
 
-- Every observation from the last 30 days, newest first
+- Every observation from the last 62 days, newest first
 - Each one says what kind it is (online/offline transition, hostname change, IP change, vendor change, port opened, closed or stopped answering, …)
 
 ### Port-state changes

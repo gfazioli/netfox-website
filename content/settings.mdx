@@ -91,6 +91,14 @@ Netfox can raise six kinds of alert. Each one has its own toggle so you can mute
 - **Off by default**: the VPN chip already shows the tunnel, and a drop looks the same as you switching the VPN off, so the alert would also speak every time you did. Nothing leaves the Mac to watch it.
 - **What it cannot see.** A VPN client that keeps its tunnel interface up while it reconnects (OpenVPN's `persist-tun`, which Tunnelblick uses) looks connected the whole time. Traffic then goes into the dead tunnel rather than around it, so nothing leaks, but no alert fires either.
 
+### Network reports
+
+- **Make a report** — **Never** (the default), **Every week**, **Every month** or **Every week and every month**. Netfox makes each period's report once it ends, or at its first check after if the Mac was asleep or Netfox was closed, and saves it on this Mac. Picking a schedule makes the last complete period's report at once.
+- **Notify when a report is ready** — shown once a schedule is set, on by default: a notification with the report's counts. Click it to open the report.
+- **Open Network Reports…** — opens the reports window, also at **View → Network Reports…** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>R</Kbd>).
+
+What a report holds, and how to make, export and anonymize one: [Network Reports](/docs/tools/reports).
+
 ### System notifications
 
 - **Open Notifications Settings…** — opens **System Settings → Notifications → Netfox**. Netfox uses the macOS notification center to surface alerts when the app is in the background. Grant *Allow* once and banners deliver directly; revoke any time from System Settings.
@@ -140,7 +148,7 @@ The **Privacy & Storage** rows each wipe one kind of stored data, with a confirm
 
 Set apart in its own **Reset everything** section:
 
-- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, and the Wi-Fi samples with the networks' hardware addresses — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
+- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, the Wi-Fi samples with the networks' hardware addresses, and the saved [network reports](/docs/tools/reports), which name your devices — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
 
 <Callout type="warning">
 These actions are immediate and irreversible. Netfox keeps no hidden backup — once you confirm, the local store loses those rows for good.
