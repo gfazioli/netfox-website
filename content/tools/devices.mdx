@@ -235,6 +235,10 @@ This is **not** the device's Wi-Fi signal strength, and no app on your Mac can s
 
 When the first reply of a burst takes far longer than the ones behind it, Netfox says so in plain words: that's a device letting its Wi-Fi radio sleep between frames and having to wake up to answer. It's normal for anything battery-powered, and without the explanation it reads as a problem. A mains-powered device on the same network shows no such gap.
 
+A device Netfox has no MAC address for, known only by the name and the services it announces, is not measured: Netfox couldn't tell whether the device answering at that address is still the same one. **Probe** is off for the same reason, and the panel says why.
+
+![A device without a MAC address: Probe is off and Link quality says why](/screenshot-device-no-mac.png)
+
 Link quality is hidden for **This Mac** — the measurement would be a packet to your own address that never leaves the machine, so it would report a flawless link forever while saying nothing about the network.
 
 ### Activity
