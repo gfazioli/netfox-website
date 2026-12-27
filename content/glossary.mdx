@@ -51,7 +51,7 @@ An open port is not a problem by itself. It means something wants to be reached,
 
 **RSSI** is how loud your Wi-Fi sounds where you are, in dBm. The numbers are negative, and closer to zero is better: -50 is strong, -85 is faint.
 
-**Noise** is everything else in the air, often around -95. What matters is the distance between the two, the **SNR**. A signal of -60 over a noise of -95 gives an SNR of 35 dB, which is comfortable. Netfox calls the signal weak under 15 dB.
+**Noise** is everything else in the air, often between -85 and -100. What matters is the distance between the two, the **SNR**. A signal of -60 over a noise of -95 gives an SNR of 35 dB, which is comfortable. Netfox calls the signal weak under 15 dB.
 
 So a signal that looks good can still work badly, if the noise is high too.
 
@@ -73,7 +73,7 @@ In a block of flats, a narrower channel often works better than a wide one. On 2
 
 At home most of them are **self-signed**: your router or your NAS made its own. The connection is still encrypted, but nothing proves who answered. That is why the browser warns you, and why the warning is normal on your own devices and a bad sign on your bank's site.
 
-**In Netfox**: [Reading a TLS port](/docs/tools/devices#reading-a-tls-port) shows who the certificate is for, when it ends, and whether the device still accepts old versions of TLS. **In Terminal**: `openssl s_client -connect 192.168.1.40:443`.
+**In Netfox**: [Reading a TLS port](/docs/tools/devices#reading-a-tls-port) shows who the certificate is for, when it ends, and which version of TLS the device chose for that one connection. It needs **Settings → Privacy → Inspect services on demand**, which is off until you turn it on. **In Terminal**: `openssl s_client -connect 192.168.1.40:443`.
 
 ## SMBv1
 
@@ -83,4 +83,4 @@ It lives on in old NAS boxes and in printers that save scans to a folder. If a d
 
 Newer versions are not all equal. Encryption arrived with SMB 3.
 
-**In Netfox**: [Reading a file-sharing port](/docs/tools/devices#reading-a-file-sharing-port) tells you the newest version your Mac and a device have in common, and whether the device still accepts version 1. **In Terminal**: no simple command for a device you are not connected to.
+**In Netfox**: [Reading a file-sharing port](/docs/tools/devices#reading-a-file-sharing-port) tells you the newest version your Mac and a device have in common, and whether the device still accepts version 1. It needs the same setting, **Inspect services on demand**. **In Terminal**: no simple command for a device you are not connected to.

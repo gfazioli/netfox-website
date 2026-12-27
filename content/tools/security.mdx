@@ -11,7 +11,7 @@ Netfox doesn't just tell you *who's* on your network — it also tells you *what
 
 <KeyFacts>
 <Fact label="In Terminal">`nc -z -v -G 1 192.168.1.40 1-1024` tries the ports of one device. What an open port means is left to you.</Fact>
-<Fact label="Talks to">The devices you scan, with plain TCP connections, and nothing outside the networks your Mac is attached to. It scans nothing until you start a scan or turn on [the schedule](/docs/settings#auto-probe-ports-on-a-schedule).</Fact>
+<Fact label="Talks to">The devices you scan, and nothing outside the networks your Mac is attached to. A scan starts when you start it, or on [the schedule](/docs/settings#auto-probe-ports-on-a-schedule) if you turn that on. It only opens plain TCP connections, unless you turn on [service lookups](/docs/settings#service-identification): then it also reads what the open ports say. Opening a device's **Ports** tab checks its open ports again.</Fact>
 <Fact label="Needs">Local Network access, the same as Devices.</Fact>
 </KeyFacts>
 
