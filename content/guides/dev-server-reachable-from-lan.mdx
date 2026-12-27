@@ -1,0 +1,67 @@
+---
+title: "Is my dev server reachable from the LAN?"
+description: "It depends on one address. How to read 127.0.0.1 and * in lsof, what Vite, Next.js, Django and Docker do by default, and how to check from your Mac."
+---
+
+# Is my dev server reachable from the LAN?
+
+It depends on the address it listens on, not on the port. A server on `127.0.0.1` answers only your own Mac. A server on `0.0.0.0`, which `lsof` prints as `*`, answers anyone on the same network.
+
+At home that is often what you want, to try the site on your phone. In a café it is the same setting, with other people on the network.
+
+## In Terminal
+
+```bash
+lsof -nP -iTCP -sTCP:LISTEN
+```
+
+```text
+COMMAND    PID USER   FD   TYPE  NODE NAME
+node      4242 anna   23u  IPv4   TCP 127.0.0.1:5173 (LISTEN)
+node      4310 anna   19u  IPv6   TCP *:3000 (LISTEN)
+postgres   812 anna    7u  IPv4   TCP 127.0.0.1:5432 (LISTEN)
+```
+
+(We cut two columns to make it fit.) Read the last one:
+
+- `127.0.0.1` or `[::1]`: only this Mac.
+- `*`: every network this Mac is on.
+- An address like `192.168.1.26`: the network that address belongs to.
+
+Here the server on 3000 is reachable. The other two are not.
+
+## What the tools do by default
+
+| Tool | Listens on | To change it |
+| --- | --- | --- |
+| Vite | this Mac only | `vite --host` opens it to the network |
+| Next.js | every network | `next dev -H 127.0.0.1` keeps it on this Mac |
+| Django | this Mac only | `runserver 0.0.0.0:8000` opens it |
+| Docker, `-p 8080:80` | every network | `-p 127.0.0.1:8080:80` keeps it on this Mac |
+
+The Docker one is easy to miss, because the database in an example file is often published the same way.
+
+## In Netfox
+
+Open **Devices**, choose this Mac at the top of the list and go to **Local Services**. The same list is already split in two: **Only on this Mac** and **Reachable from the network**.
+
+![Local Services in Netfox: postgres only on this Mac, node on port 3000 reachable from the network](/screenshot-local-services.png)
+
+Netfox asks the system, so it sends nothing. That is also why it can see the first group at all: a port scan, even from your own network, finds those ports closed.
+
+If you tend to leave servers running, there is an alert for that: **Settings → Alerts → Notify when a server is left running on this Mac**. It is off until you turn it on, and it watches only [the first group](/docs/settings#a-server-left-running-on-this-mac), the servers no other device can reach.
+
+## Check it from the other side
+
+**Reachable from the network** means the server would accept a connection. The macOS firewall can still block it. The honest test is another device: open `http://192.168.1.26:3000` on your phone, with your Mac's address in place of ours.
+
+Databases deserve more care than a dev server. Scan a device that has MySQL, PostgreSQL, Redis or MongoDB open to the network, and Netfox marks it as a high risk. An open port 3000 is listed with no warning.
+
+## Where this stops
+
+All of this is about your own network. Netfox does not test whether the port can be reached from the internet. That depends on your router and on any port you forwarded there.
+
+## Read next
+
+- [Local Services](/docs/tools/devices#local-services--whats-listening-on-your-own-mac), with how to stop a process from the row
+- [A container's port](/docs/tools/devices#a-containers-port), if you use Colima
