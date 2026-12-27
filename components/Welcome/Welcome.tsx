@@ -45,6 +45,7 @@ import {
 } from '@/components/ReleaseCadence/release-cadence';
 import { FAQ } from '../FAQ/FAQ';
 import { ProblemSection } from '../ProblemSection/ProblemSection';
+import { TerminalSection } from '../TerminalSection/TerminalSection';
 import { SolutionSection } from '../SolutionSection/SolutionSection';
 import { BuiltForMacSection } from '../BuiltForMacSection/BuiltForMacSection';
 import { AccentCard, GradientIcon } from '../AccentCard/AccentCard';
@@ -545,6 +546,9 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
 
       {/* ─── The Problem ─── */}
       <ProblemSection />
+
+      {/* ─── Terminal, side by side ─── */}
+      <TerminalSection />
 
       {/* ─── Features ─── */}
       <Box
