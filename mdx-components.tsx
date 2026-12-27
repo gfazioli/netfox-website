@@ -3,6 +3,7 @@ import { Kbd } from '@mantine/core';
 import { DocsImage } from '@/components/DocsImage/DocsImage';
 import { Callout } from '@/components/docs';
 import { mdxElements } from '@/components/docs/MdxElements/MdxElements';
+import { Fact, KeyFacts } from '@/components/KeyFacts/KeyFacts';
 import { MascotNote } from '@/components/Mascot/MascotNote';
 import { ShortcutsTable } from '@/components/ShortcutsTable/ShortcutsTable';
 import { Tutorial } from '@/components/Tutorial/Tutorial';
@@ -20,6 +21,8 @@ export function useMDXComponents(components?: MDXComponents): MDXComponents {
     ...mdxElements,
     Kbd,
     Callout,
+    KeyFacts,
+    Fact,
     ShortcutsTable,
     MascotNote,
     Tutorial,

@@ -9,6 +9,12 @@ import { Callout } from '@/components/docs';
 
 The **Devices** tool is the heart of Netfox — the live LAN device list, with a detail panel showing identity, history, ports, and recent activity for the currently selected row.
 
+<KeyFacts>
+<Fact label="In Terminal">`arp -a` for the addresses, `dns-sd -B _airplay._tcp` for one kind of service at a time, `lsof -nP -iTCP -sTCP:LISTEN` for what your own Mac is listening on.</Fact>
+<Fact label="Talks to">Devices on the networks your Mac is attached to, and no others: [What discovery sends](#what-discovery-sends) lists every question it asks. The one thing it asks the internet is your public IP, shown above the list, when you refresh it. Makers come from a registry of around 53,000 address prefixes inside the app, so looking one up sends nothing.</Fact>
+<Fact label="Needs">Local Network access, which macOS asks for the first time.</Fact>
+</KeyFacts>
+
 ![Netfox Devices](/screenshot-devices.png)
 
 <MascotNote side="right" pointing label="Tip">
