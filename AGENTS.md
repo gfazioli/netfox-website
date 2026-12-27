@@ -18,7 +18,7 @@ The Next.js site for Netfox at https://netfox.app: landing page, docs, release n
 Since 2026-11-28 the docs run on the engine of `next-app-mantine-docs-template` (`Mantine/` workspace), not Nextra: `@next/mdx` with the content in `content/` and Nextra's `_meta` format, every piece of the interface a Mantine component. The template's `CLAUDE.md` says how it works. Removing Nextra removed `zod` (its only path) and `nextra-theme-docs`.
 
 - **Copied from the template, byte for byte** (check with `diff -r` against it): `lib/docs/`, `lib/mdx/`, `components/shell/` (all but `DocsFooter`), `components/docs/`, `components/ColorSchemeControl/`, `components/Link/`, `app/docs/[[...slug]]/page.tsx`, `app/not-found.tsx`, `app/api/search/route.server.ts`, and the MDX block of `next.config.mjs`. A fix there goes to the template first, then here and to findergit-website in the same work; never edit them for this site alone.
-- **The site's own**: `mdx-components.tsx` (the engine's elements, plus `Kbd`, `Callout`, `ShortcutsTable`, `MascotNote`, `Tutorial` without an import, and `img` = `DocsImage`), the rest of `next.config.mjs`, `components/MantineNavBar/` (the template's header with Netfox's controls), `MantineFooter` under every page, docs included (`role="contentinfo"`: the shell draws it inside `AppShell.Main`), `config/index.ts` (`docs`, `links`), `app/layout.tsx` (forced light, the release banner), `app/global.css` (the banner, the header, the active sidebar row, the docs' amber headings).
+- **The site's own**: `mdx-components.tsx` (the engine's elements, plus `Kbd`, `Callout`, `KeyFacts` and its `Fact`, `ShortcutsTable`, `MascotNote`, `Tutorial` without an import, and `img` = `DocsImage`), the rest of `next.config.mjs`, `components/MantineNavBar/` (the template's header with Netfox's controls), `MantineFooter` under every page, docs included (`role="contentinfo"`: the shell draws it inside `AppShell.Main`), `config/index.ts` (`docs`, `links`), `app/layout.tsx` (forced light, the release banner), `app/global.css` (the banner, the header, the active sidebar row, the docs' amber headings).
 - **No `<main>` in a page**: the shell's `AppShell.Main` is every page's `main`.
 - **Every Markdown picture is a `/public` path**, imported by the engine's `remark-static-images` and drawn by `DocsImage`: zoomable, a 2x capture at its size in points, with `sizes` for the engine's column (`docsSizes`). A layout change in `components/shell` changes that column: update `STRETCHES` with it.
 - **Release notes** are compiled at build time with `marked` (`load-releases.ts`) and join the table of contents through `data-toc-entry`; the hook's runtime fallback loads the compiler only when the build could not reach GitHub.
@@ -57,6 +57,12 @@ The release newsletter is Netfox's Substack (`config.community.newsletter`, `net
 - Key selling points: device discovery (Bonjour + ARP + active probing), per-device history timeline, alerts for new devices, native macOS UI, no cloud account required, no telemetry
 - Target audience: home network users who want to know who's connected, when, and from where — at a glance
 - Download links point to GitHub Releases on the **website** repo (the app repo is private): `https://github.com/gfazioli/netfox-website/releases/latest`
+
+### Key facts, guides, glossary
+
+- Every `content/tools/*.mdx` opens with a `<KeyFacts>` box naming what it replaces (`In Terminal`) and what it contacts (`Talks to`); `KeyFacts.test.tsx` fails a page without them. `Talks to` is a claim about the app: read it off the app's source, and change it when the app starts contacting something new.
+- `content/guides/` answers one question per page, Terminal first, then Netfox, then where both stop. `content/glossary.mdx` is one page, linked by its headings' anchors: renaming a heading breaks those links.
+- Sample output uses invented devices on 192.168.1.x with real maker prefixes, never a capture of a real network.
 
 ### No infrastructure leaks in user-facing copy
 
