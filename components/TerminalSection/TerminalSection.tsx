@@ -97,11 +97,12 @@ export function TerminalSection() {
               What Terminal prints, and what Netfox tells you
             </Title>
             <Text c="dimmed" ta="center" size="lg" maw={640} mx="auto">
-              The same four devices, twice. First the way your Mac lists them when you type{' '}
+              Four devices, twice. First the line your Mac prints when you type{' '}
               <Text span ff="monospace" c="gray.3">
                 arp -a
               </Text>
-              , then the way Netfox does.
+              , then what Netfox can tell you about the same device, from its row, its ports and its
+              risks.
             </Text>
           </Stack>
         </Reveal>
