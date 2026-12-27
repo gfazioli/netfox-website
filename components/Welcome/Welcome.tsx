@@ -190,9 +190,9 @@ const features = [
   },
   {
     icon: IconBell,
-    title: 'Six Kinds of Alert',
+    title: 'Eight Kinds of Alert',
     description:
-      'New device, returning after long absence, risky arrival, port opened, new service, a server left running on this Mac. Inbox + persistent log + per-device mute.',
+      'New device, returning after long absence, risky arrival, port opened, new service, a server left running on this Mac, a VPN that drops, a watched device that goes offline. Inbox + persistent log + per-device mute.',
     accent: 'var(--mantine-color-yellow-5)',
     href: '/docs/settings#alerts',
   },
@@ -201,7 +201,7 @@ const features = [
     icon: IconLayoutNavbar,
     title: 'Menu Bar at a Glance',
     description:
-      'A menu bar popover shows devices online, risk level, public IP and VPN, and active alerts — without opening the main window.',
+      'A menu bar popover shows devices online, risk level, public IP and VPN, active alerts and the devices you watch, and checks your connection when you ask — without opening the main window.',
     accent: 'var(--mantine-color-teal-5)',
     href: '/docs/menu-bar',
   },
