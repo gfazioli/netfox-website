@@ -9,6 +9,12 @@ import { Callout } from '@/components/docs';
 
 Netfox doesn't just tell you *who's* on your network — it also tells you *what looks wrong*. The Security tool runs a quick check on every device it can reach, flags anything risky in plain English, and lets you fix it from the device that has the problem.
 
+<KeyFacts>
+<Fact label="In Terminal">`nc -z -v -G 1 192.168.1.40 1-1024` tries the ports of one device. What an open port means is left to you.</Fact>
+<Fact label="Talks to">The devices you scan, with plain TCP connections, and nothing outside the networks your Mac is attached to. It scans nothing until you start a scan or turn on [the schedule](/docs/settings#auto-probe-ports-on-a-schedule).</Fact>
+<Fact label="Needs">Local Network access, the same as Devices.</Fact>
+</KeyFacts>
+
 <MascotNote side="right" pointing label="Tip">
 
 **Every finding in plain English.** Click a device's risk badge and the [Risk Inspector](#risk-badges) says which port the finding is on and what to do about it. No security jargon.

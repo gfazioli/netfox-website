@@ -9,6 +9,11 @@ import { Callout } from '@/components/docs';
 
 The **Overview** is the landing tool — it's what you see the first time you open Netfox, and it's where you land at every launch. Think of it as the dashboard: in one screen you see *what's on your network*, *what looks risky*, *what your network's outward face is*, and *what's in the alert inbox*.
 
+<KeyFacts>
+<Fact label="In Terminal">`ipconfig getsummary en0` for the address, router and DNS, `ifconfig en0` for the link, `ping` for the delay to your router. The device count and the risks have no command of their own: see [Devices](/docs/tools/devices) and [Security](/docs/tools/security).</Fact>
+<Fact label="Talks to">Your router, which it pings while the link panel is on screen. Outside your network, a public-IP lookup service (at launch and when you refresh) and a ping to a public DNS server (1.1.1.1) while that panel is on screen. **Settings → Privacy → Detect public IP** turns off both of the outside ones.</Fact>
+</KeyFacts>
+
 ![Netfox Overview](/screenshot-overview.png)
 
 ## At a glance

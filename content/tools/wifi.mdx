@@ -9,6 +9,13 @@ import { Callout } from '@/components/docs';
 
 The **Wi-Fi** tool shows every wireless network the Mac's radio can currently see, with live signal-strength history, channel/band info, and security mode at a glance — and lets you join one of them without leaving Netfox.
 
+<KeyFacts>
+<Fact label="In Terminal">`system_profiler SPAirPortDataType` lists the networks around you with their channel, signal and noise, once per run. On macOS 27 it prints every network name as `<redacted>`.</Fact>
+<Fact label="Talks to">No device and no server. macOS scans the air every few seconds while the tool is open, and Netfox reads what it heard. When you join a network, the password goes to macOS.</Fact>
+<Fact label="Needs">[Location permission](#location-permission), which is how macOS guards the network names.</Fact>
+<Fact label="Exports">One network's data, as JSON.</Fact>
+</KeyFacts>
+
 ![Netfox Wi-Fi tool](/screenshot-wifi.png)
 
 ## Location permission
