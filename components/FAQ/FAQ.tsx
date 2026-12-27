@@ -18,7 +18,7 @@ export const faqItems = [
     value: 'what',
     question: 'What is Netfox?',
     answer:
-      'Netfox is a native macOS app that shows you a live list of every device on your home network, with first-seen / last-seen history, alerts when something new connects, port-probe risk badges, and a view of the Wi-Fi networks around you. Five focused tools (Overview, Wi-Fi, Devices, Security, Optimization) share the same store, so a finding in one shows up everywhere it matters.',
+      'Netfox is a native macOS app that shows you a live list of every device on your home network, with first-seen / last-seen history, alerts when something new connects, port-probe risk badges, and a view of the Wi-Fi networks around you. Six focused tools (Overview, Suggestions, Wi-Fi, Devices, Security, Optimization) share the same store, so a finding in one shows up everywhere it matters.',
   },
   {
     value: 'free',
@@ -53,7 +53,7 @@ export const faqItems = [
     value: 'demo-mode',
     question: 'What is Demo Mode?',
     answer:
-      'A one-keystroke privacy mask (⌘⇧D) for screenshots, screen-shares, and bug-report attachments. While Demo Mode is on, device names collapse to "Computer #1" / "Phone #2", MAC addresses lose their last three octets (vendor OUI stays), IPv6 loses everything past the first hextet, and Wi-Fi SSIDs become "Network #N". It only affects the UI — the underlying store is untouched, so flipping Demo Mode off restores every real value instantly.',
+      'A one-keystroke privacy mask (⌘⇧D) for screenshots, screen-shares, and bug-report attachments. While Demo Mode is on, device names collapse to "Computer #1" / "Phone #2", MAC addresses lose their last three octets (vendor OUI stays), IPv6 loses everything past the first hextet, and Wi-Fi SSIDs become "Network #N". It masks what is on screen and what an AI assistant you connected can read; the underlying store is untouched, so flipping Demo Mode off restores every real value instantly.',
   },
   {
     value: 'wifi-location',
@@ -65,13 +65,13 @@ export const faqItems = [
     value: 'privacy',
     question: 'Does Netfox send my data anywhere?',
     answer:
-      "Not what Netfox learns about your network: that stays on your Mac, with no cloud account, no telemetry and no usage analytics. A few requests do leave your network, each carrying your IP address: the public-IP lookup and a ping to a public DNS server for the link check (both on by default, both off with Settings → Privacy → Detect public IP), the update check (with the app's version), and a sponsor picture in the About window. The privacy page lists each one.",
+      "Not what Netfox learns about your network: that stays on your Mac, with no cloud account, no telemetry and no usage analytics, unless you let an AI assistant of yours read it (off by default): the assistant then passes what it reads to its own provider. A few requests do leave your network, each carrying your IP address: the public-IP lookup and a ping to a public DNS server for the link check (both on by default, both off with Settings → Privacy → Detect public IP), Check My Connection, only when you press it (a ping to the same server, a DNS question and Apple\'s sign-in test page), the update check (with the app's version), and a sponsor picture in the About window. The privacy page lists each one.",
   },
   {
     value: 'modify',
     question: 'Does Netfox change anything on my network?',
     answer:
-      'Nothing is changed, and no port scan runs unless you ask. Discovery does send traffic on your LAN on its own: SSDP and mDNS queries, a ping to each known device every five minutes, a .local name query to each device (daily, once it has answered), and a short question to Google Cast and Amazon devices about what they are. The Devices page lists each one and how often. The Security tool, when you run it (or on the schedule you can turn on), opens short TCP connections to well-known ports and closes them: a light port scan, with no exploitation and nothing changed on the device. All of it goes only to devices on your own LAN, and the port checks verify that twice, in the UI and in the engine.',
+      'Nothing is changed, and no port scan runs unless you ask. Discovery does send traffic on your LAN on its own: SSDP and mDNS queries, a ping to each known device every five minutes, pings to your router as often, a check once a minute of each device you watch, a .local name query to each device (daily, once it has answered), and a short question to Google Cast and Amazon devices about what they are. The Devices page lists each one and how often. The Security tool, when you run it (or on the schedule you can turn on), opens short TCP connections to well-known ports and closes them: a light port scan, with no exploitation and nothing changed on the device. All of it goes only to devices on your own LAN, and the port checks verify that twice, in the UI and in the engine.',
   },
   {
     value: 'cross-network',
