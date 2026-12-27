@@ -1,0 +1,68 @@
+---
+title: "Why is my Ethernet only 1 Gb/s?"
+description: "Your Mac's port can do more and the link says 1 Gb/s. How to read the negotiated speed on a Mac, and how to find the cable, switch or adapter to blame."
+---
+
+# Why is my Ethernet only 1 Gb/s?
+
+Because something between your Mac and the other end can't do more. The two ends of a cable agree on the fastest speed they both support. So one slow piece decides for everybody, and your Mac doesn't warn you.
+
+There are four suspects: the port on your Mac, the cable, the switch or router it goes into, and the adapter if you use one.
+
+## In Terminal
+
+First find the name of the port. It is often `en0`, but not on every Mac:
+
+```bash
+networksetup -listallhardwareports
+```
+
+Then ask what it agreed on, and what it could do:
+
+```bash
+ifconfig -m en0
+```
+
+```text
+media: autoselect (1000baseT <full-duplex,flow-control>)
+status: active
+supported media:
+        media autoselect
+        media 1000baseT mediaopt full-duplex
+        media 2500Base-T mediaopt full-duplex
+        media 5000Base-T mediaopt full-duplex
+        media 10Gbase-T mediaopt full-duplex
+```
+
+(The real list is longer, we left out the repeats.) `1000baseT` in the first line is 1 Gb/s. If the list stops at `1000baseT` too, that is all your port has and there is nothing to fix. If it goes up to `10Gbase-T`, as here, the port is not the problem.
+
+## In Netfox
+
+Open **Overview** and look at the **Link** panel, under **Wired**. It makes that comparison for you. When the port could go faster, the row turns orange and says, for example, *Negotiated 1 Gb/s on a port that does 10 Gb/s*.
+
+It also counts the errors on the link, for the last couple of seconds and since the Mac started. A cable on its way out often shows up there.
+
+## Find the slow piece
+
+Change one thing at a time and look at the speed again:
+
+1. **The cable.** Read what is printed on it. Cat 5e is made for 1 Gb/s and can also carry 2.5. For 10 Gb/s, over any length you have at home, use Cat 6a.
+2. **The switch or the router.** Look up the speed of the port you use, not of the box. Some routers have one fast port and several at 1 Gb/s.
+3. **What is in the wall.** If a new short cable straight to the switch goes faster, the slow piece is behind the socket.
+
+## A USB adapter
+
+Many adapters stop at 1 Gb/s, so check the model first. For those that use the driver built into macOS, Netfox says *Top speed unknown*, because that driver does not report it. You get the speed the link agreed on, and no warning.
+
+## Does it matter?
+
+Often it doesn't. If your internet line is 1 Gb/s or slower, a faster cable will not make any site load sooner. You notice it when you move big files inside your home: 1 Gb/s is at most 125 MB per second, less than a good disk can do.
+
+## Where this stops
+
+Netfox sees your Mac's end of the cable. It can say the link is slower than the port, and it cannot say which piece is to blame. And if you set the speed by hand in System Settings, it gives no warning, because it takes that as your choice.
+
+## Read next
+
+- [The Link panel](/docs/tools/overview#link)
+- [Is my Wi-Fi channel crowded?](/docs/guides/wifi-channel-crowded), when there is no cable at all

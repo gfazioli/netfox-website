@@ -1,5 +1,6 @@
 import {
   IconBook2,
+  IconBulb,
   IconChartLine,
   IconHelpCircle,
   IconHistory,
@@ -10,6 +11,7 @@ import {
   IconRoute,
   IconSettings,
   IconTool,
+  IconVocabulary,
 } from '@tabler/icons-react';
 import { nav } from '@/lib/nav-helper';
 
@@ -27,6 +29,8 @@ export default {
   integrations: nav(IconChartLine, 'Integrations', 'teal'),
   'keyboard-shortcuts': nav(IconKeyboard, 'Keyboard Shortcuts'),
   '----': { type: 'separator' },
+  guides: nav(IconBulb, 'Guides', 'yellow'),
+  glossary: nav(IconVocabulary, 'Glossary', 'lime'),
   faq: nav(IconHelpCircle, 'FAQ', 'blue'),
   'release-notes': nav(IconHistory, 'Release Notes', 'green'),
   roadmap: nav(IconRoute, 'Roadmap', 'pink'),

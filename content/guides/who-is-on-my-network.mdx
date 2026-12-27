@@ -1,0 +1,64 @@
+---
+title: "Who is on my network?"
+description: "See every device on your home network from a Mac: what arp -a shows, what it leaves out, and how to put a name on the ones you don't recognise."
+---
+
+# Who is on my network?
+
+Your Mac already knows part of the answer. It keeps a list of the devices it has exchanged packets with, and one command prints it.
+
+## In Terminal
+
+```bash
+arp -a
+```
+
+```text
+? (192.168.1.1) at f8:bb:bf:12:7c:e0 on en0 ifscope [ethernet]
+? (192.168.1.40) at 24:6f:28:5b:8a:2f on en0 ifscope [ethernet]
+? (192.168.1.77) at (incomplete) on en0 ifscope [ethernet]
+```
+
+Each line is an IP address and the [hardware address](/docs/glossary#mac-address-and-oui) behind it. The question mark is where a name would go. A line that says `(incomplete)` is an address your Mac asked for and nobody answered.
+
+Two things are missing. The list holds only the devices your Mac had a reason to talk to, so a quiet bulb in the hall may not be there. And it says nothing about what each device is.
+
+## In Netfox
+
+Open **Devices**. It starts from that same table and adds what devices announce about themselves through [Bonjour](/docs/glossary#bonjour-and-mdns) and [SSDP](/docs/glossary#ssdp-and-upnp). A row leads with the best name it can find. With no name at all, it says the maker and the kind of device.
+
+![Netfox Devices, with the names hidden by Demo Mode](/screenshot-devices.png)
+
+To get from a list to an answer:
+
+1. Set the filter to **Online**, so you only see what is here now.
+2. Go through the rows you recognise. Right-click each one, choose **Add Tag…** and give it your own name: *Kitchen speaker*, *Dad's phone*.
+3. Click a row you don't recognise. The panel shows who made it, when Netfox first saw it and which services it offers.
+4. What is left without a tag is your real list. It is usually short.
+
+## Devices that never speak
+
+Some devices announce nothing and never talk to your Mac, so no list on your Mac can have them yet. **Find silent devices**, in the range control beside the search box, sends one ping to every address in your subnet. A home network of 254 addresses takes about fifteen seconds. [Finding devices that never speak](/docs/tools/devices#finding-devices-that-never-speak) has the details.
+
+A device that ignores pings can still slip through.
+
+## A row that says Private address
+
+That is usually a phone, a tablet or a laptop. Apple devices, and many others, make up a hardware address for each Wi-Fi network they join, so there is no maker to look up.
+
+To find out whose it is, turn off Wi-Fi on the device you suspect and see which row goes offline. Give it several minutes: Netfox waits for a while before it calls a device gone.
+
+## If somebody shouldn't be there
+
+Netfox shows you who is on the network. It does not throw anybody out. For that, change the Wi-Fi password on your router: every device then needs the new one, the uninvited one included.
+
+To hear about the next one, keep **Settings → Alerts → Notify on new devices** on. It is on from the start.
+
+## Where this stops
+
+Netfox sees the networks your Mac is attached to. Devices on a guest network, or on another subnet, are not in the list unless your Mac joins that network too.
+
+## Read next
+
+- [What is this device called ESP-8A2F?](/docs/guides/what-is-this-esp-device)
+- [What discovery sends](/docs/tools/devices#what-discovery-sends), every packet Netfox puts on your network and why

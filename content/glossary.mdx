@@ -1,0 +1,86 @@
+---
+title: "Glossary"
+description: "The network words you meet in Netfox, in plain English: MAC and OUI, Bonjour, SSDP, ports, RSSI and SNR, channel width, TLS certificates and SMBv1."
+---
+
+# Glossary
+
+The words you meet in Netfox, and in most other places that talk about a home network. Each one says what it is, why you would care, and where to find it.
+
+## MAC address and OUI
+
+A MAC address is the hardware address of a network card: six pairs of characters, like `24:6f:28:5b:8a:2f`. Your router uses it to deliver packets inside your home. It has nothing to do with the Mac you are reading this on.
+
+The first half is usually the **OUI**, a prefix the IEEE sells to one maker. That is how Netfox can say *Espressif Inc.* about a device that never told anybody its name. Some smaller makers share a prefix and get a longer one of their own, and Netfox knows those too.
+
+Phones and laptops often make up an address for each Wi-Fi network, so nobody can follow them around. Netfox marks it **Private address**, and there is no maker to look up.
+
+**In Netfox**: on each device, and in the search box of [Devices](/docs/tools/devices#identity). **In Terminal**: `arp -a`.
+
+## Bonjour and mDNS
+
+Bonjour is how a printer appears in the print window by itself. The device announces its name and what it offers, and everything on the same network can hear it. **mDNS** is the protocol underneath. Names that end in `.local` come from it.
+
+It is Apple's name for something many others use too: speakers, TVs, printers, home hubs.
+
+It stays inside your network. A device on a guest network, or on another subnet, is normally not heard.
+
+**In Netfox**: one of the ways [devices are discovered](/docs/tools/devices#how-devices-are-discovered), and the best source of names. **In Terminal**: `dns-sd -B _airplay._tcp`, one kind of service at a time.
+
+## SSDP and UPnP
+
+**UPnP** is an older family of protocols with the same idea, common on TVs, media servers and routers. **SSDP** is the part that finds devices: you ask everybody at once *who is there?*, and the ones that speak it answer.
+
+UPnP has a second use that is worth knowing. On many routers it lets a program at home open a port to the internet by itself. It is handy for games, and it is why people suggest turning it off. That setting is on your router. Netfox uses SSDP only to find devices.
+
+**In Netfox**: how [TVs and media players](/docs/tools/devices#how-devices-are-discovered) often show up. **In Terminal**: no built-in command.
+
+## Ports
+
+An address takes you to a device. A port takes you to one program on it. There are 65,535 for each device, and some have a usual owner: 22 is remote login, 80 and 443 are web pages, 5432 is PostgreSQL.
+
+- **Open**: something is listening and accepted the connection.
+- **Closed**: the device answered, and nothing is listening there.
+- **Filtered**: no answer. Usually a firewall, sometimes a device that is asleep.
+
+An open port is not a problem by itself. It means something wants to be reached, and the question is whether you knew.
+
+**In Netfox**: the [Security](/docs/tools/security) tool and each device's **Ports** tab. **In Terminal**: `nc -z -v -G 1 192.168.1.40 80`.
+
+## RSSI, noise and SNR
+
+**RSSI** is how loud your Wi-Fi sounds where you are, in dBm. The numbers are negative, and closer to zero is better: -50 is strong, -85 is faint.
+
+**Noise** is everything else in the air, often around -95. What matters is the distance between the two, the **SNR**. A signal of -60 over a noise of -95 gives an SNR of 35 dB, which is comfortable. Netfox calls the signal weak under 15 dB.
+
+So a signal that looks good can still work badly, if the noise is high too.
+
+**In Netfox**: the numbers and the chart in [Wi-Fi](/docs/tools/wifi). **In Terminal**: the *Signal / Noise* lines of `system_profiler SPAirPortDataType`.
+
+## Channel width
+
+A Wi-Fi channel is a slice of the air, and the width is how big the slice is: usually 20, 40, 80 or 160 MHz. Twice the width is about twice the top speed. It is also twice the space where a neighbour can get in the way.
+
+This is why the channel number alone tells you little. A network 80 MHz wide on channel 36 also covers 40, 44 and 48.
+
+In a block of flats, a narrower channel often works better than a wide one. On 2.4 GHz, 20 MHz is nearly always the right choice.
+
+**In Netfox**: each network's details in [Wi-Fi](/docs/tools/wifi), and the count of who shares your channel. See also [Is my Wi-Fi channel crowded?](/docs/guides/wifi-channel-crowded)
+
+## TLS certificates
+
+**TLS** is the encryption behind the *s* in `https`. The certificate is the part that says who is on the other side. A browser trusts it when it is signed by an authority it knows, and when it hasn't expired.
+
+At home most of them are **self-signed**: your router or your NAS made its own. The connection is still encrypted, but nothing proves who answered. That is why the browser warns you, and why the warning is normal on your own devices and a bad sign on your bank's site.
+
+**In Netfox**: [Reading a TLS port](/docs/tools/devices#reading-a-tls-port) shows who the certificate is for, when it ends, and whether the device still accepts old versions of TLS. **In Terminal**: `openssl s_client -connect 192.168.1.40:443`.
+
+## SMBv1
+
+**SMB** is how computers share files and folders on a network. Version 1 is from the 1980s and has serious security problems. The WannaCry attack of 2017 spread through it, and Windows stopped installing it by default later that year.
+
+It lives on in old NAS boxes and in printers that save scans to a folder. If a device of yours still accepts it, look for a switch in its settings, usually called *SMB1* or *minimum SMB version*.
+
+Newer versions are not all equal. Encryption arrived with SMB 3.
+
+**In Netfox**: [Reading a file-sharing port](/docs/tools/devices#reading-a-file-sharing-port) tells you the newest version your Mac and a device have in common, and whether the device still accepts version 1. **In Terminal**: no simple command for a device you are not connected to.

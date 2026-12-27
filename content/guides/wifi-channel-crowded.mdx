@@ -1,0 +1,65 @@
+---
+title: "Is my Wi-Fi channel crowded?"
+description: "Wi-Fi that stalls at home can be a busy channel or a weak signal, and the cure is different. How to tell which one it is from a Mac, and what to change."
+---
+
+# Is my Wi-Fi channel crowded?
+
+Maybe, but check the signal too. A busy channel and a weak signal feel alike and have different cures.
+
+On a busy channel, networks take turns to talk. Pages stop for a moment, then arrive all at once. With a weak signal everything is slow, and it gets worse as you walk away from the router.
+
+## In Terminal
+
+```bash
+system_profiler SPAirPortDataType
+```
+
+```text
+Other Local Wi-Fi Networks:
+  <redacted>:
+    PHY Mode: 802.11a/n/ac
+    Channel: 36 (5GHz, 80MHz)
+    Security: WPA2 Personal
+    Signal / Noise: -71 dBm / -95 dBm
+```
+
+You get one block for each network around you, and the names are hidden. Then the work is yours: find your own channel, see which of the others overlap it, and compare their signal with yours.
+
+The overlap is the hard part. A network 80 MHz wide on channel 36 also uses 40, 44 and 48, so two networks with different numbers can still be in each other's way. See [channel width](/docs/glossary#channel-width).
+
+## In Netfox
+
+Open **Wi-Fi** and choose the network you are connected to. The first card says it in a sentence:
+
+![The Wi-Fi tool in Netfox, with the verdict This channel is busy and a quieter channel suggested](/screenshot-wifi.png)
+
+| Netfox says | What it means | What helps |
+| --- | --- | --- |
+| **Your Wi-Fi looks fine** | Good signal, nobody loud on your channel | Look elsewhere: the router, the line, the site itself |
+| **This channel is busy** | The signal is good, the neighbours share your channel | Another channel, or a narrower one |
+| **The signal is weak** | Distance or walls | Move the router, or yourself |
+| **Weak signal on a busy channel** | Both | Get closer first, then change channel |
+
+Of the three numbers under it, look at the middle one, **Close enough to compete**. Ten faint networks at the end of the street bother you less than one loud network next door. Netfox calls the channel busy when three or more of them are close to yours in strength, or when just one is stronger.
+
+## Which channel should I use?
+
+When it finds a clearly better one, Netfox says so: *Channel 36 looks quieter than yours right now*. If it suggests nothing, nothing in your band is clearly better, or it has seen too few networks to say.
+
+You change the channel on the router, not on the Mac. Netfox does not touch your router. Three rules cover most homes:
+
+- **On 2.4 GHz use 1, 6 or 11.** At 20 MHz wide, those three don't overlap.
+- **Prefer 5 GHz near the router.** It has many more channels, and it goes through walls less well, so you hear fewer neighbours.
+- **Narrower can be better.** Going from 80 to 40 MHz halves the top speed on paper, and halves the space you share with everybody else.
+
+Then look again in the evening. The answer is true for the moment you read it, and the neighbours are home after dinner.
+
+## Where this stops
+
+Netfox hears other Wi-Fi networks. It cannot hear what else uses the same air, like a microwave oven or a baby monitor, except as a higher noise level.
+
+## Read next
+
+- [Is my Wi-Fi the problem?](/docs/tools/wifi#is-my-wi-fi-the-problem), how the verdict is worked out
+- [RSSI, noise and SNR](/docs/glossary#rssi-noise-and-snr)

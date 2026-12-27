@@ -1,0 +1,55 @@
+---
+title: "What is this device called ESP-8A2F?"
+description: "A device named ESP-something on your Wi-Fi is a small smart-home gadget. The name is its chip, not the product. How to find out which one it is."
+---
+
+# What is this device called ESP-8A2F?
+
+Most likely a smart plug, a bulb, a sensor or something somebody built at home. `ESP` is the name of the Wi-Fi chip inside, made by a company called Espressif. The characters after it are the end of the device's [hardware address](/docs/glossary#mac-address-and-oui).
+
+A device gets a name like this when whoever wrote its software never gave it a better one. So the name tells you about the chip and nothing about the product.
+
+## Find its address
+
+The last characters are the useful part. For `ESP-8A2F`, look for an address that ends in `8a:2f`:
+
+```bash
+arp -a | grep -i "8a:2f"
+```
+
+```text
+? (192.168.1.40) at 24:6f:28:5b:8a:2f on en0 ifscope [ethernet]
+```
+
+If nothing comes back, there are two usual reasons. `arp` drops the zero at the start of a pair, so `0A2F` is printed as `a:2f`. Or your Mac has never talked to the device, and then it isn't in the list at all.
+
+In Netfox, type `8a:2f` in the search box of **Devices**. Netfox writes every address in full, zeros included.
+
+<Callout type="info">
+You probably read the name in your router's own list. Netfox does not read that list: it shows the names a device announces, or answers to, on your network. So the row may say **Espressif Inc.** instead of `ESP-8A2F`. The address is what ties the two together.
+</Callout>
+
+## Find out which one it is
+
+1. Click the row and choose **Probe Ports**. Many of these gadgets run a small web page on port 80, for their settings.
+2. If port 80 is open, open that page: **Open Web Viewer** shows it without leaving Netfox. It often has the product's name on it.
+3. Turn on **Settings → Privacy → Look up service info on open ports** and probe again. Netfox then reads the name the web server gives itself. With the maker and the port, that makes something like *Espressif · web server on :80 · lighttpd*.
+4. Nothing yet? Unplug the gadget you suspect and wait several minutes. If the row goes offline, you found it.
+
+Then right-click the row, choose **Add Tag…** and give it a name and an icon, so you do this only once.
+
+## Should I worry?
+
+Not about the chip. It is in a huge number of ordinary products. Two things are worth a look:
+
+- **Does its web page ask for a password?** If it opens straight on the settings, so does it for everybody on your Wi-Fi. Netfox does not check this for you: open the page and see.
+- **Is it plain HTTP?** Netfox marks this *HTTP without HTTPS*, a medium risk. On a bulb it matters little. On a page where you type a password you use somewhere else, it matters.
+
+## Where this stops
+
+Netfox reads what the device says. If its page or its web server names the product, you will see it. If they don't, Netfox says *Espressif* and leaves the rest open, because a guess would look just like a fact.
+
+## Read next
+
+- [Who is on my network?](/docs/guides/who-is-on-my-network)
+- [Service inspector](/docs/tools/devices#service-inspector), what Netfox can read from an open port
