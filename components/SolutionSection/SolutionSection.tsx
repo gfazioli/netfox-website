@@ -123,8 +123,15 @@ const devices = [
 export function SolutionSection() {
   return (
     // No band of its own: the section sits on the page's surface, so the hero
-    // runs straight into it without a seam.
-    <Box py={80}>
+    // runs straight into it without a seam. The teal pills' ink is a tenth
+    // darker than Mantine's, which measured 4.33:1 on its own pale ground.
+    <Box
+      py={80}
+      __vars={{
+        '--mantine-color-teal-light-color':
+          'color-mix(in srgb, var(--mantine-color-teal-9) 90%, black)',
+      }}
+    >
       <Container size="lg">
         <Reveal variant="rise">
           <Stack align="center" gap="md" mb={48}>
