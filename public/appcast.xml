@@ -14,6 +14,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     -->
     <!-- release.sh inserts new <item> entries right below this marker -->
 <item>
+            <title>Version 0.64.0</title>
+            <pubDate>Sun, 27 Dec 2026 20:42:45 +0000</pubDate>
+            <sparkle:version>1254</sparkle:version>
+            <sparkle:shortVersionString>0.64.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink sparkle:edSignature="3TbZYWHpNmu9VbcnZVQlwbRzjvT6kg+fajULsaNgSQvIgf6jYW3TFshWicqwbG7IfE0axyFp6xis/zaaZH54Aw==" sparkle:length="3504">https://netfox.app/release-notes/0.64.0.html</sparkle:releaseNotesLink>
+            <enclosure
+                url="https://github.com/gfazioli/netfox-website/releases/download/v0.64.0/Netfox-0.64.0.dmg"
+                sparkle:edSignature="vAX3wv28goZTuWVLxlUCA7DIAozpjt03d2q86aqxVdUiCiJ+R4dLbQ5QP664DZwApfaGtl6m9h4myOSeYR55BA==" length="22833042"
+                type="application/octet-stream" />
+        </item>
+
+<item>
             <title>Version 0.63.0</title>
             <pubDate>Wed, 23 Dec 2026 09:32:04 +0000</pubDate>
             <sparkle:version>1201</sparkle:version>
@@ -938,6 +951,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 0OCO7VC9FyelQ5LSoYilsVg+2ga2yMP4gkhRkl5YaHOcqRzuJlz8c6+8G5LqTBJLY28v583hmQ3NC9bqT302CA==
-length: 66951
+edSignature: B22PjX0Sffyffvvmrl8s3Ws/oBr6k/+A7hMEjUNkPq3tKiflxXp0rZxaFaTV1jXhmseZ0EofofzdgV1p6mRjDw==
+length: 67857
 -->

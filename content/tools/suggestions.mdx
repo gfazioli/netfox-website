@@ -1,0 +1,78 @@
+---
+title: "Suggestions"
+description: "Netfox's Suggestions list says what on your network is worth a look and why: a slow cable, a crowded channel, a device that keeps dropping off."
+---
+
+import { Callout } from '@/components/docs';
+
+# Suggestions
+
+Most network problems are small, and nobody tells you about them: a cable that settled for a tenth of its speed, a Wi-Fi channel you share with the whole building, a camera that drops off six times a day. The **Suggestions** tool collects them in one list, each with the reason and, where there is one, the button that takes you to the fix.
+
+<KeyFacts>
+<Fact label="In Terminal">No single command. You would read `ifconfig en0` for the cable, `netstat -I en0` for its errors, `ping` for the router and for every device, and keep the answers of a whole day to compare them.</Fact>
+<Fact label="Talks to">Your router, with 20 pings every five minutes, and a device it is about to call unreliable or slow, with a short burst of pings first. The rest is read from this Mac or from what the other tools already measured. Nothing outside your network is contacted for this list.</Fact>
+<Fact label="Needs">Nothing to switch on. The list measures in the background while Netfox runs, with or without a window.</Fact>
+</KeyFacts>
+
+## The list
+
+Suggestions sits right under Overview in the sidebar (<Kbd>⌘</Kbd> <Kbd>6</Kbd>), with a badge that counts what is waiting. Each row says what Netfox noticed, what it is about, and why it matters, with the numbers behind it. An orange triangle marks a **warning**, something that is costing you now; an amber bulb marks **advice**, something that could be better. Warnings come first, then what concerns your Mac or the whole network, then single devices.
+
+A row can carry a button that goes where the answer is: **Open Wi-Fi**, **Switch to…** a stronger network your Mac already knows, **Open Overview**, **Show Device**, or **Review Risks…**. Netfox changes nothing by itself.
+
+The same news reaches you in two other places:
+
+- the **Overview** shows one line with the count and the first suggestion, and only when there is something to say;
+- in **Devices**, a device a suggestion is about carries a small light bulb, and its [detail](/docs/tools/devices#suggestions-about-a-device) opens with the reason.
+
+## What Netfox checks
+
+At the foot of the page, **What Netfox checks** lists every kind of check with the time of its last reading, or why there is none yet. So an empty list never leaves you wondering whether anything was looked at.
+
+| What | When | What it takes to be listed |
+|---|---|---|
+| **This Mac's cable** | every minute | The cable runs slower than its port. Advice, or a warning at 100 Mb/s or less on a port that does a gigabit or more |
+| **Lost or damaged packets**, on cable or Wi-Fi | every minute | At least 10 in about a minute, and at least one in every 1,000 packets |
+| **Your Wi-Fi** | every minute; the networks around you, while the Wi-Fi tool is open | A signal less than 15 dB above the noise, a [crowded channel](/docs/tools/wifi#is-my-wi-fi-the-problem), or both at once. A network your Mac already knows that is at least 10 dB stronger here. A network with no password, or one still on WEP or the first WPA |
+| **The way to the router** | every five minutes | One ping in ten lost, a best answer of 25 ms or more, or 15% of the answers over 100 ms late |
+| **Past the router** | while the Overview is open | The router answers steadily, but the answers from beyond it stall |
+| **Your devices' last 24 hours** | every 15 minutes | See [below](#how-a-device-is-judged) |
+| **Open ports and their risks** | when you scan a device's ports | A device at medium or high risk: one row per machine, which opens its [Risk Inspector](/docs/tools/security#risk-badges) |
+| **The connection check** | when you run it | What the last [Check My Connection](/docs/tools/overview#check-my-connection) found past your router |
+
+**One bad reading is not a suggestion.** What Netfox times or reads from the link has to show up twice in a row before it is listed, and it leaves the list after two readings without it, or four for the Wi-Fi, whose signal moves with every step you take. Opening the page, or pulling it down on macOS 27, reads everything again straight away.
+
+A row more than 20 minutes old says when it was measured. When your Mac changes network, what was about the old one goes.
+
+### How a device is judged
+
+Netfox pings the devices it knows anyway, to say who is online. Over a day, those answers show three things:
+
+- **It misses pings.** More than one in ten over 24 hours, while the others answer. Three misses in a row or more count as the device being away, not as a bad connection. If every device misses them, the list shows a single row about what they share, instead of one for each.
+- **It is slower than its neighbours.** Its usual answer takes 25 ms or more, and more than three times that of the other devices connected the same way.
+- **It keeps dropping off.** More than six times on or off in 24 hours, away for half an hour or less each time. When the whole network drops together, that is one row about the network.
+
+Phones, tablets and laptops leave the network whenever they sleep, so their silences are never held against them, nor are those of a device Netfox cannot name that uses a private address. And on a new network Netfox waits about an hour and a half before it judges any device: until then it has not seen enough.
+
+<Callout type="info">
+Before a row says a device loses packets or is slow, Netfox sends that device a short burst of pings and looks again. A device that was only asleep between two pings is not listed: its [Link quality](/docs/tools/devices#link-quality) says so instead. This is the only extra traffic a device sees because of Suggestions, and it goes to eight devices at most in each round.
+</Callout>
+
+## Dismissing a suggestion
+
+Some things are the way you want them: the old cable in the garage is fine as it is. **Dismiss** moves a row to **Dismissed**, at the foot of the list, and takes it out of the count. **Restore** brings it back.
+
+A dismissed suggestion returns by itself when it is no longer the same news: the crowded channel is another channel, the cable got slower still, or the problem has become twice as bad. One about the network as a whole is dismissed for that network only, so another one can still tell you the same thing. After 30 days in which the problem has not come up, Netfox forgets that you dismissed it.
+
+A security risk has no Dismiss here. You [accept it](/docs/tools/security#accepting-a-finding-you-already-know-about) in the Risk Inspector, and it leaves this list too.
+
+## What it can't see
+
+- **Why a device is slow.** Netfox times the way there and back. Whether it is distance, a wall or the device itself, it can only suggest.
+- **Two devices compared with nothing.** A device is called slow only beside at least three others connected the same way. In a very small home, that row never appears.
+- **The Wi-Fi around you, all day long.** For this list Netfox uses only the scans the [Wi-Fi](/docs/tools/wifi) tool makes while it is open, so what it says about your neighbours is as old as the last one, and dated.
+
+## Demo Mode
+
+In [Demo Mode](/docs/settings#demo-mode) the rows use the masked names. Dismissing works, but is not saved.

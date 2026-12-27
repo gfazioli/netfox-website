@@ -10,8 +10,8 @@ import { Callout } from '@/components/docs';
 The **Overview** is the landing tool — it's what you see the first time you open Netfox, and it's where you land at every launch. Think of it as the dashboard: in one screen you see *what's on your network*, *what looks risky*, *what your network's outward face is*, and *what's in the alert inbox*.
 
 <KeyFacts>
-<Fact label="In Terminal">`ipconfig getsummary en0` for the address, router and DNS, `ifconfig en0` for the link, `ping` for the delay to your router. The device count and the risks have no command of their own: see [Devices](/docs/tools/devices) and [Security](/docs/tools/security).</Fact>
-<Fact label="Talks to">Your router, which it pings while the link panel is on screen. The device count comes from [discovery](/docs/tools/devices#what-discovery-sends), which asks the devices on your network whichever tool is open. Outside your network, a public-IP lookup service (at launch and when you refresh) and a ping to a public DNS server (1.1.1.1) while that panel is on screen. **Settings → Privacy → Detect public IP** turns off both of the outside ones.</Fact>
+<Fact label="In Terminal">`ipconfig getsummary en0` for the address, router and DNS, `ifconfig en0` for the link, `ping` for the delay to your router, then `dig` and `curl` for the rest of a connection check. The device count and the risks have no command of their own: see [Devices](/docs/tools/devices) and [Security](/docs/tools/security).</Fact>
+<Fact label="Talks to">Your router, which it pings while the link panel is on screen, and every five minutes for [Suggestions](/docs/tools/suggestions). The device count comes from [discovery](/docs/tools/devices#what-discovery-sends), which asks the devices on your network whichever tool is open. Outside your network, a public-IP lookup service (at launch and when you refresh) and a ping to a public DNS server (1.1.1.1) while that panel is on screen: **Settings → Privacy → Detect public IP** turns off both. [Check My Connection](#check-my-connection) goes outside too, only when you press it: it pings 1.1.1.1, asks your DNS server for a made-up name and opens one page of captive.apple.com. **Settings → Privacy → Check past the router** stops it at your router.</Fact>
 </KeyFacts>
 
 ![Netfox Overview](/screenshot-overview.png)
@@ -48,18 +48,66 @@ Until v0.18.0 this number appeared twice — once in a banner across the top of 
 </Callout>
 
 <Callout type="info">
-The **Public IP** card asks a public-IP lookup service over HTTPS, and the link panel pings a public DNS server to measure the route out. Both are on by default, and **Settings → Privacy → Detect public IP** turns both off. Nothing else on the Overview leaves your network; the [privacy policy](/docs/privacy) lists every request the app makes.
+The **Public IP** card asks a public-IP lookup service over HTTPS, and the link panel pings a public DNS server to measure the route out. Both are on by default, and **Settings → Privacy → Detect public IP** turns both off. Nothing else on the Overview leaves your network until you press [Check My Connection](#check-my-connection); the [privacy policy](/docs/privacy) lists every request the app makes.
 </Callout>
 
 ## Pull to refresh
 
 On macOS 27 you can pull the Overview down to refresh it, the way you would in Mail. It reads again what Netfox reads when it starts: the devices and the network behind them (the same as <Kbd>⌘</Kbd> <Kbd>R</Kbd>), your public IP, asked for anew rather than taken from the cache and only if the lookup is switched on in **Settings → Privacy**, and the VPN state. The spinner holds for a moment and lets go; the refresh carries on underneath, and the cards fill in as the answers arrive.
 
-The same pull works in [Wi-Fi](/docs/tools/wifi), [Devices](/docs/tools/devices) and [Security](/docs/tools/security), each doing what refreshing means there. The sidebar is for choosing a tool, so pulling it does nothing.
+The same pull works in [Suggestions](/docs/tools/suggestions), [Wi-Fi](/docs/tools/wifi), [Devices](/docs/tools/devices) and [Security](/docs/tools/security), each doing what refreshing means there. The sidebar is for choosing a tool, so pulling it does nothing.
+
+## What is worth a look
+
+When Netfox has something to suggest, a line under the cards says how many suggestions there are and names the first, such as *The cable is slower than its port*. A click opens the [Suggestions](/docs/tools/suggestions) list, with the reason for each. When there is nothing to say, the line is not there.
+
+## Check My Connection
+
+A page won't load, and the question is always the same: is it the Wi-Fi, the router, the provider or the site? **Check My Connection** walks the whole way from your Mac to the web and tells you, in one sentence, who is most likely at fault and what to do next.
+
+The button is on the **Connection check** card, here and in the [menu bar popover](/docs/menu-bar). Nothing else starts it: it never runs at launch, nor on a schedule. The two cards share one check, so you can start it from the menu bar, close the popover and read the result here. **Cancel** stops it at any point.
+
+### The seven stops
+
+The check goes in the order your traffic does, and ends at the first stop in trouble, since everything after it would suffer too.
+
+1. **This Mac** — reads from macOS whether you are connected, with an address and a router. Sends nothing.
+2. **Wi-Fi** or **Cable** — on Wi-Fi, weighs the signal against the noise and looks at who shares your channel; on a cable, compares its speed with what the port can do. Contacts nobody: at most, macOS scans the air once.
+3. **Router** — sends 45 pings to your router, and looks at how fast, how steady and how many answers come back.
+4. **Internet** — at the same time, sends 45 more past it, to a public DNS server (1.1.1.1).
+5. **DNS** — asks your DNS server for a made-up name under apple.com. Nobody has looked it up before, so the answer can't come from memory.
+6. **Sign-in** — opens the small page Apple keeps on captive.apple.com for spotting networks that want you to sign in first, as in a hotel.
+7. **Web** — opens the same page again, over a secure connection.
+
+Each stop ends as **Fine**, **Worth a look** or **Trouble**, or as **Not measured** when there was nothing to read. **What each stop measured** unfolds the figures behind it, with how and when each was taken.
+
+**Worth a look** lets the check go on:
+
+- the Wi-Fi signal is less than 15 dB above the noise, or its channel is [crowded](/docs/tools/wifi#is-my-wi-fi-the-problem);
+- the cable runs below 1 Gb/s on a port that does more, or damages packets while the pings run.
+
+**Trouble** ends it there:
+
+- the router, or the way past it, loses one ping in ten, or brings 15% of the answers back over 100 ms late;
+- the router takes 25 ms or more to answer, or the way past it adds 150 ms or more;
+- DNS says nothing for five seconds, or takes a second or more, twice in a row;
+- Apple's page does not open, or another page comes in its place.
+
+### The verdict
+
+The sentence names one culprit, with the next step under it: *Your provider is the most likely cause.* · *The router is the most likely cause.* · *This network wants you to sign in first.* · *This Mac's date is probably wrong.* · *Everything works, from this Mac to the web.*
+
+It says *most likely* because it is a reading, not a proof, and it says what it could not measure instead of guessing. A router that ignores pings is not blamed for that alone. And with a VPN that carries all your traffic, Netfox can't tell the VPN from the provider behind it, so it asks you to turn the VPN off and check again.
+
+The result stays, with its date, until you check again, your Mac changes network or Netfox quits. Nothing is saved, unless you save it: **Export** copies a report or saves it as text or JSON, ready for your provider's support. A report holds no Wi-Fi name, hardware address or public IP. It does hold the local addresses of your Mac and router, and your DNS servers.
+
+<Callout type="info">
+To keep the check inside your home, turn off **Settings → Privacy → Check past the router**. It then stops at your router, and says that nothing past it was checked.
+</Callout>
 
 ## Network
 
-Below the KPI cards sits a **Network** panel: the settings your network hands out to everything on it.
+Under the connection check sits a **Network** panel: the settings your network hands out to everything on it.
 
 <Tutorial n={8} />
 
@@ -127,6 +175,8 @@ On a Mac holding a cable and a radio at once, the first number is measured **on 
 - A link Netfox cannot measure from here produces no row rather than a zero or a fault. A link it measured that stayed silent says so, as a footnote: a router declining to answer on one link is not a broken link.
 - A router that ignores pings is reported as untimeable rather than as a fault — plenty drop them by policy.
 - Packet loss outranks speed, from one ping in ten lost. A flaky cable is quick right up until the packet that vanishes, while a single ping lost among twenty is the ordinary noise of a radio.
+- With a VPN that carries all your traffic, the first hop is still the router on your desk, not the far end of the tunnel.
+- A reading that was under way when your Mac changed network is thrown away: half of it would belong to the old one.
 - Every figure is a **minimum**, never an average: one delayed reply drags a mean by a hundred milliseconds and moves the minimum by less than one.
 
 **The router answers in 3.0 ms, but 24% of the pings came back over 100 ms late — the first hop is stalling.** A minimum has one blind spot: a link that answers fast and then stops. A Wi-Fi that stalls for half a second every few seconds keeps its floor at 3 ms while a quarter of what you send waits. So the card also keeps the last three rounds of pings, twenty each, and counts the replies that came back more than 100 ms after the fastest. From 15% it says the link is stalling, and how much; it waits for two rounds before saying anything, so one late reply never reads as a stall. When the router answers steadily and only the host past it stalls, it says the delay is past the router instead.

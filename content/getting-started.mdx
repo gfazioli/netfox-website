@@ -28,24 +28,25 @@ Netfox is signed with **Apple Developer ID** and **notarized by Apple**, so Gate
 
 When you first launch any app downloaded from the internet, macOS shows a one-time confirmation dialog (*"Netfox" is an app downloaded from the Internet. Are you sure you want to open it?*). Click **Open** and you're done — every subsequent launch is silent.
 
-## The five tools
+## The six tools
 
-Netfox is organised as a left tool sidebar with five entries, mirroring the way you actually think about your network:
+Netfox is organised as a left tool sidebar with six entries, mirroring the way you actually think about your network:
 
 ![Netfox Overview](/screenshot-overview.png)
 
 | Tool | What it shows |
 |---|---|
 | [**Overview**](/docs/tools/overview) | Landing dashboard — devices, risk posture, public IP, alerts inbox at a glance |
+| [**Suggestions**](/docs/tools/suggestions) | What is worth a look on this network, and why: a slow cable, a crowded channel, a device that keeps dropping off |
 | [**Wi-Fi**](/docs/tools/wifi) | Every wireless network your Mac can see, signal history, channel, security |
 | [**Devices**](/docs/tools/devices) | The LAN device list, with a detail panel per device |
 | [**Security**](/docs/tools/security) | Port-probe results + risk badges per reachable device, with a one-click *Scan All Devices* |
 | [**Optimization**](/docs/tools/optimization) | Preview of the modules still to come (Bandwidth monitor, Speed test) |
 
-Switch tools with the sidebar or with <Kbd>⌘</Kbd> <Kbd>1</Kbd> through <Kbd>⌘</Kbd> <Kbd>5</Kbd>. Each tool has its own deep-dive in the docs — click any row above for the full reference.
+Switch tools with the sidebar or with <Kbd>⌘</Kbd> <Kbd>1</Kbd> through <Kbd>⌘</Kbd> <Kbd>6</Kbd> ([which is which](/docs/keyboard-shortcuts#switch-tools)). Each tool has its own deep-dive in the docs — click any row above for the full reference.
 
 <Callout type="info">
-Netfox also lives in your **menu bar**: a popover shows devices online, risk, public IP and a live chart of your Mac's traffic — and closing the main window keeps the app running there. See [Menu Bar](/docs/menu-bar).
+Netfox also lives in your **menu bar**: a popover shows devices online, risk, public IP and a live chart of your Mac's traffic, and checks your connection when you ask — and closing the main window keeps the app running there. See [Menu Bar](/docs/menu-bar).
 </Callout>
 
 ## First-launch tour
@@ -96,12 +97,13 @@ Shows the selected device:
 
 - **Identity** — MAC address, kind (computer, mobile, speaker, tablet, TV, printer, router, …), vendor
 - **Network** — IPv4, IPv6, connection type (for this Mac, for a Google Cast device, which says it itself, and for any device you tag with one)
+- **Watch** — a switch that has Netfox check the device every minute and [tell you when it goes and when it is back](/docs/tools/devices#watching-a-device)
 - **Activity** — first seen, last seen, status
 - **Ports** — open services found by the most recent security scan (only present once probed)
 - **Recent activity** — the last few transitions; click **View Full History…** for everything
 - **Local Services** — only on **This Mac**: the ports your own Mac is listening on, read from the system rather than probed, split into the loopback-only ones nothing else can reach and the ones your network can, unless the macOS firewall blocks it. See [Devices → Local Services](/docs/tools/devices#local-services--whats-listening-on-your-own-mac)
 
-The **Probe** button in the top-right sends an ICMP ping to the device's current IPv4 and refreshes its online state immediately. Right-clicking a row opens the context menu (*Probe This Device*, *Probe Ports*, *Edit Tag*, *Mute Alerts*).
+The **Probe** button in the top-right sends an ICMP ping to the device's current IPv4 and refreshes its online state immediately. Right-clicking a row opens the context menu (*Probe This Device*, *Probe Ports*, *Edit Tag*, *Watch This Device*, *Mute Alerts*).
 
 ## The Security tool
 
@@ -119,7 +121,7 @@ Netfox is built to be tiled. The window goes down to **500 × 340 points** — r
 
 Three things happen as the window narrows:
 
-- **Below 720 points wide the tool sidebar retracts.** Nothing is lost: the five tools stay on the **View** menu, each with its own number (<Kbd>⌘</Kbd> <Kbd>1</Kbd> to <Kbd>⌘</Kbd> <Kbd>5</Kbd>), and the sidebar button in the toolbar brings it back at any size.
+- **Below 720 points wide the tool sidebar retracts.** Nothing is lost: the six tools stay on the **View** menu, each with its own number (<Kbd>⌘</Kbd> <Kbd>1</Kbd> to <Kbd>⌘</Kbd> <Kbd>6</Kbd>), and the sidebar button in the toolbar brings it back at any size.
 - **Where two panels cannot both fit, you get one at a time.** In **Devices** and **Wi-Fi**, picking a row opens its detail across the whole window with an **All devices** / **All networks** link back to the list — instead of a list and a detail squeezed until neither reads.
 - **Smaller still, each tool becomes a widget.** Not a shrunken page: the figures that matter, all on screen at once, with nothing to scroll and nothing overlapping. The Overview shows its summary cards, Devices leads with whatever needs attention, Wi-Fi with the network you are on and then the strongest one nearby, and Security with the risk tally.
 
@@ -138,8 +140,8 @@ Open Settings with <Kbd>⌘</Kbd> <Kbd>,</Kbd> or from the menu **Netfox → Set
 - **Updates** — controls for the auto-update flow (check on launch, scheduled background checks, manual *Check for Updates Now…*)
 - **Alerts** — toggles for the alert kinds, the [network report](/docs/tools/reports) schedule, plus a link to **System Settings → Notifications**
 - **Security** — auto-probe schedule (off by default) and your custom ports list
-- **Privacy** — public IP discovery, service identification and inspection, plus wipe rows for device history, port history, alerts and tags
-- **Integrations** — the opt-in Prometheus metrics endpoint
+- **Privacy** — public IP discovery, how far the connection check goes, service identification and inspection, plus wipe rows for device history, port history, alerts and tags
+- **Integrations** — [AI assistants](/docs/ai-assistants) and the [Prometheus metrics endpoint](/docs/integrations), both off until you turn them on
 - **Advanced** — Advanced Mode, Demo Mode, offline-detection thresholds for power users
 - **About** — from the Netfox entry at the top: version, quick links, sponsors, and more apps
 
@@ -165,7 +167,7 @@ Netfox ships in **seven languages** and follows your Mac's system language autom
 
 To run Netfox in a different language, reorder your preferred languages in **System Settings → General → Language & Region** (macOS applies the first language an app supports).
 
-The whole experience arrives localized: the five tools, Settings, the menu bar popover and notch HUD, the macOS permission prompts, the post-update What's New card and the Release Notes window. Counts and labels inflect correctly in every language.
+The whole experience arrives localized: the six tools, Settings, the menu bar popover and notch HUD, the macOS permission prompts, the post-update What's New card and the Release Notes window. Counts and labels inflect correctly in every language.
 
 ## Tips
 

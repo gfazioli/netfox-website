@@ -1,6 +1,6 @@
 ---
 title: "Settings"
-description: "Every Netfox preference explained: alerts, scheduled security probes, custom ports, privacy controls and the Prometheus metrics endpoint."
+description: "Every Netfox preference explained: alerts, scheduled security probes, custom ports, privacy controls, AI assistants and the metrics endpoint."
 ---
 
 import { Callout } from '@/components/docs';
@@ -42,7 +42,7 @@ On a Mac with a notch, Netfox can grow a small live HUD out of it — devices, r
 
 ## Alerts
 
-Netfox can raise six kinds of alert. Each one has its own toggle so you can mute the noisy ones while keeping the signal that matters.
+Netfox can raise eight kinds of alert. Each one has its own toggle so you can mute the noisy ones while keeping the signal that matters.
 
 ![Settings — Alerts tab](/screenshot-settings-alerts.png)
 
@@ -91,6 +91,12 @@ Netfox can raise six kinds of alert. Each one has its own toggle so you can mute
 - **Off by default**: the VPN chip already shows the tunnel, and a drop looks the same as you switching the VPN off, so the alert would also speak every time you did. Nothing leaves the Mac to watch it.
 - **What it cannot see.** A VPN client that keeps its tunnel interface up while it reconnects (OpenVPN's `persist-tun`, which Tunnelblick uses) looks connected the whole time. Traffic then goes into the dead tunnel rather than around it, so nothing leaks, but no alert fires either.
 
+### Watched devices
+
+- **Notify about watched devices** — a notification when a device you watch stops answering, and one when it is back, with how long it was away. The same for a service you watch on it, and for that service's certificate, three weeks before it expires and once it has.
+- **On by default**, because it says nothing until you watch a device. Choosing one, how often it is checked and when it counts as offline: [Watching a device](/docs/tools/devices#watching-a-device).
+- Off, or with a device's alerts muted, an outage still shows in the device's detail and in the [menu bar](/docs/menu-bar).
+
 ### Network reports
 
 - **Make a report** — **Never** (the default), **Every week**, **Every month** or **Every week and every month**. Netfox makes each period's report once it ends, or at its first check after if the Mac was asleep or Netfox was closed, and saves it on this Mac. Picking a schedule makes the last complete period's report at once.
@@ -131,6 +137,10 @@ Controls for what Netfox asks on your behalf, and for what it stores about your 
 
 - **Detect public IP** — on by default. Netfox asks a public service for the address your network shows the internet, and while the Overview's link panel is on screen it times the route past your router every 15 seconds. Off, both stop. See [Privacy](/docs/privacy) for exactly what is contacted.
 
+### Connection check
+
+- **Check past the router** — on by default. [Check My Connection](/docs/tools/overview#check-my-connection) runs only when you press it. With this on, it goes past your router: it pings 1.1.1.1, asks your DNS server for a made-up name under apple.com, and opens one page of captive.apple.com, over HTTP and over HTTPS. Off, the check stops at your router, and says so.
+
 ### Service identification
 
 - **Look up service info on open ports** — when on, Netfox reads what a service announces about itself on a device's open web (HTTP/HTTPS) and SSH ports and names the product behind it — a router's SSH shell, an HP printer, a NAS. See [the Service inspector](/docs/tools/devices#service-inspector). It only reads what a service volunteers on connect — no login attempt, nothing intrusive — and stays off until you switch it on.
@@ -144,11 +154,11 @@ The **Privacy & Storage** rows each wipe one kind of stored data, with a confirm
 - **Clear port scan history** — drops every cached port-probe result. Risk badges reset to *Untested*.
 - **Clear activity history** — drops the per-device timeline (online/offline, IPv4/hostname changes, …) and the latency trend behind the Link quality chart, without touching the device list itself.
 - **Clear alert history** — clears the persistent log surfaced by <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>A</Kbd>.
-- **Clear custom tags** — drops every custom name and kind you've assigned via right-click → *Edit Tag*.
+- **Clear custom tags** — drops every custom name and kind you've assigned via right-click → *Edit Tag*. The devices you [watch](/docs/tools/devices#watching-a-device) stay watched.
 
 Set apart in its own **Reset everything** section:
 
-- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, the Wi-Fi samples with the networks' hardware addresses, and the saved [network reports](/docs/tools/reports), which name your devices — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
+- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, the Wi-Fi samples with the networks' hardware addresses, the devices you watch, the suggestions you dismissed, the last connection check, and the saved [network reports](/docs/tools/reports), which name your devices — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
 
 <Callout type="warning">
 These actions are immediate and irreversible. Netfox keeps no hidden backup — once you confirm, the local store loses those rows for good.
@@ -156,7 +166,17 @@ These actions are immediate and irreversible. Netfox keeps no hidden backup — 
 
 ## Integrations
 
-Connects Netfox to an external monitoring stack via an opt-in, Prometheus-compatible metrics endpoint — so you can scrape it from Prometheus and chart it in Grafana. Off by default and localhost-bound by default.
+Lets other programs on your side read what Netfox knows. Both ways are off by default, and both only read.
+
+### AI Assistants
+
+- **Allow AI assistants** — lets the AI assistant or coding agent you use on this Mac ask Netfox about your network. Once it is on, **Command and Skill** installs the `netfox` command and the Agent Skill, and **Connect over MCP** connects the assistants that prefer it. Under the switch you see who has asked since Netfox opened, and how many times.
+
+What each installer writes, what an assistant can read and what goes to its provider: [AI Assistants](/docs/ai-assistants).
+
+### Prometheus metrics endpoint
+
+Connects Netfox to an external monitoring stack via a Prometheus-compatible metrics endpoint — so you can scrape it from Prometheus and chart it in Grafana. Localhost-bound by default.
 
 See the dedicated [Integrations](/docs/integrations) page for the full reference: the controls, every metric exposed, a sample Prometheus scrape config, and how the endpoint relates to Demo Mode.
 
@@ -172,7 +192,7 @@ The Advanced tab consolidates every power-user knob. Visiting the tab is itself 
 
 ### Demo Mode
 
-- **Demo mode (screenshot-safe)** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd>, also **View → Demo Mode**) — masks identifying information in the UI so screenshots and screen-shares are safe to publish. Device names collapse to `Computer #1`/`Phone #2`/…, MAC addresses lose the last three octets (the OUI vendor prefix survives), IPv6 loses everything past the first hextet, and Wi-Fi SSIDs become `Network #N`.
+- **Demo mode (screenshot-safe)** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd>, also **View → Demo Mode**) — masks identifying information in the UI so screenshots and screen-shares are safe to publish. Device names collapse to `Computer #1`/`Phone #2`/…, MAC addresses lose the last three octets (the OUI vendor prefix survives), IPv6 loses everything past the first hextet, and Wi-Fi SSIDs become `Network #N`. An [AI assistant](/docs/ai-assistants#demo-mode) you connected gets the same masked names; the [metrics endpoint](/docs/integrations#demo-mode-and-the-endpoint) does not.
 - **Render-only.** The underlying device, port, and alert stores are untouched — flip Demo Mode off and the real values reappear instantly. No data is rewritten: a finding accepted or revoked in the Risk Inspector while Demo Mode is on lasts until you leave it, and is never saved.
 - **Include sample data when masking** — fills the Ports tab, This Mac's Local Services, the risk badges and the alert inbox with invented results, so a screenshot looks like a scanned network without scanning yours. One of your devices is also shown without its MAC address, the way Netfox shows a device it knows only by its name. Only while Demo Mode is on; nothing is stored. Off by default.
 

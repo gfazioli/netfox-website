@@ -19,11 +19,19 @@ The popover lays out the essentials as cards, so you can read the state of your 
 - **Risk level** — a ring filling to the share of devices flagged high or medium, tinted by severity. It reads a green **OK** only once every device Netfox can reach has been scanned; until then it shows a grey dash, with the number still untested underneath
 - **Public IP** — your network's outward address, plus a chip telling you whether a VPN tunnel is active — with a one-click copy button once the address resolves
 - **Alerts** — how many alerts are currently active in the inbox
+- **Watched** — the devices you [watch](/docs/tools/devices#watching-a-device), the ones that don't answer first, each a click away from its details. The card is there only once you watch something
 - **Traffic** — a live chart of your Mac's network throughput over the last minute: download as a filled curve, upload as a line, with live readouts next to them
+- **Connection check** — **Check My Connection** says whether the trouble is the Wi-Fi, the router, the provider or the site
 
 It's the same information you'd find on the [Overview](/docs/tools/overview), distilled into a glance-and-go panel. When something looks off — a risk level you didn't expect, an alert you haven't seen — one click takes you into the full app to dig in via the [Security](/docs/tools/security) or [Devices](/docs/tools/devices) tools.
 
 <Tutorial n={10} />
+
+## Check My Connection
+
+When a page won't load, the answer is one click from the menu bar. Press **Check My Connection** and the card follows the way out, from your Mac to the web, then says in one sentence who is most likely at fault and what to do. **Show Details** opens the [Overview](/docs/tools/overview#check-my-connection), with what each stop measured. You can close the popover while it runs: the check goes on.
+
+It runs only when you press it. The card names what it will contact before you do.
 
 ## Live traffic
 
@@ -46,7 +54,7 @@ The switch applies instantly — no relaunch needed.
 
 ## Stays in your menu bar
 
-Closing the main window no longer quits Netfox. Instead, the app stays resident in the menu bar, quietly keeping its picture of your network up to date. Discovery runs for the whole life of the app — not just while a window is open — so the popover always reflects the network as it is *right now*, even if you haven't opened the main window in days. So do the alerts, the scheduled port probes and the [metrics endpoint](/docs/integrations): a new device still raises its notification with the window closed, and only **Quit** stops them. The popover is always a click away.
+Closing the main window no longer quits Netfox. Instead, the app stays resident in the menu bar, quietly keeping its picture of your network up to date. Discovery runs for the whole life of the app — not just while a window is open — so the popover always reflects the network as it is *right now*, even if you haven't opened the main window in days. So do the alerts, the devices you [watch](/docs/tools/devices#watching-a-device), the [suggestions](/docs/tools/suggestions), the scheduled port probes, the [metrics endpoint](/docs/integrations) and the answers to your [AI assistant](/docs/ai-assistants): a new device still raises its notification with the window closed, and only **Quit** stops them. The popover is always a click away.
 
 When you want the full experience back, click **Open Netfox** in the popover — the main window reopens right where you left off.
 

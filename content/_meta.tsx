@@ -10,6 +10,7 @@ import {
   IconRocket,
   IconRoute,
   IconSettings,
+  IconSparkles,
   IconTool,
   IconVocabulary,
 } from '@tabler/icons-react';
@@ -26,6 +27,7 @@ export default {
   'menu-bar': nav(IconLayoutNavbar, 'Menu Bar', 'cyan'),
   notch: nav(IconLayoutNavbarExpand, 'Notch HUD', 'violet'),
   settings: nav(IconSettings, 'Settings'),
+  'ai-assistants': nav(IconSparkles, 'AI Assistants', 'grape'),
   integrations: nav(IconChartLine, 'Integrations', 'teal'),
   'keyboard-shortcuts': nav(IconKeyboard, 'Keyboard Shortcuts'),
   '----': { type: 'separator' },

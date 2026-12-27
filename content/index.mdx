@@ -1,6 +1,6 @@
 ---
 title: "Documentation"
-description: "How Netfox monitors your macOS home network: the five tools, device discovery, alerts, security checks and the menu bar. Start here."
+description: "How Netfox monitors your macOS home network: the six tools, device discovery, alerts, security checks and the menu bar. Start here."
 ---
 
 # Netfox
@@ -15,13 +15,14 @@ description: "How Netfox monitors your macOS home network: the five tools, devic
 
 ## A modular toolkit
 
-The app is organised as five focused tools you switch between from the left sidebar:
+The app is organised as six focused tools you switch between from the left sidebar:
 
 - [**Overview**](/docs/tools/overview) — a landing dashboard that summarises devices, risk posture, your public IP, and the alert inbox in one screen
+- [**Suggestions**](/docs/tools/suggestions) — what is worth a look on your network, and why: a cable slower than its port, a crowded channel, a device that keeps dropping off
 - [**Wi-Fi**](/docs/tools/wifi) — every Wi-Fi network your Mac can see, with live signal-strength history, channel, band, and security mode
 - [**Devices**](/docs/tools/devices) — the full LAN device list, with a detail panel per device showing identity, network, history, and open services
 - [**Security**](/docs/tools/security) — port-probe results and risk badges for every reachable device, plus a one-click *Scan All Devices*
-- [**Optimization**](/docs/tools/optimization) — preview of the module wave still to come (Link diagnostics → Bandwidth monitor → Speed test)
+- [**Optimization**](/docs/tools/optimization) — preview of the module wave still to come (Bandwidth monitor → Speed test)
 
 Each tool reads from the same shared device store, so a finding in one shows up everywhere it's relevant. And when you don't need the full window, the [**menu bar popover**](/docs/menu-bar) keeps the essentials — devices online, risk, public IP, live traffic — one click away.
 
@@ -41,11 +42,13 @@ And when a word gets in the way, there is a [glossary](/docs/glossary).
 
 - **Multi-source discovery** — Bonjour / mDNS, the system ARP cache, SSDP and active ICMP probing run together. Apple devices, dumb IoT, quiet hosts, smart-TVs — all in the same list
 - **Per-device history** — first seen, last seen, every transition (online ↔ offline, IPv4 learned/changed, hostname changed, vendor learned, kind refined) on a timeline that survives across launches
-- **Smart alerts** — fires for **new devices**, **returning devices after a long absence**, **risky arrivals** (a device first seen in the last 48 hours whose port scan comes back high-risk), **new services** opening on a device, **ports that turn up open** on a device you already know, **a server left running on this Mac**, and **a VPN tunnel that drops**. Inbox + persistent history (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>A</Kbd>) + per-device mute + native macOS notifications
+- **Smart alerts** — fires for **new devices**, **returning devices after a long absence**, **risky arrivals** (a device first seen in the last 48 hours whose port scan comes back high-risk), **new services** opening on a device, **ports that turn up open** on a device you already know, **a server left running on this Mac**, **a VPN tunnel that drops**, and **a device you watch** that stops answering or comes back. Inbox + persistent history (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>A</Kbd>) + per-device mute + native macOS notifications
+- **Check My Connection** — when a page won't load, one button walks the way from your Mac to the web and says who is most likely at fault: the Wi-Fi, the router, the provider or the site. On the Overview and in the menu bar, only when you press it. See [Check My Connection](/docs/tools/overview#check-my-connection)
+- **Watched devices** — pick the NAS, the printer or the server that must stay on, and Netfox checks it every minute, tells you when it goes and when it is back, and how long it was away. It can watch one of its services too, and warn you before its certificate expires. See [Watching a device](/docs/tools/devices#watching-a-device)
 - **Network map** — in Devices, the router at the centre and every device on a ray of its own, each line saying how its connection is known: measured, said by the device, said by you, inferred or not known. Where nothing settles a line the map asks, and your answer of cable or Wi-Fi completes it. See [List and map](/docs/tools/devices#list-and-map)
 - **Network reports** — a week, a month or any run of days in one report: new devices, returns, port changes, new risks and the devices still at risk. Made on a schedule or when you ask, saved on your Mac, exported as PDF or CSV and anonymized when it goes to someone else. See [Network Reports](/docs/tools/reports)
 - **Security checks** — TCP port probes against the well-known home-security set (SSH, Telnet, RDP, VNC, SMB, HTTP/HTTPS, MQTT, MySQL/PostgreSQL/Redis/MongoDB, common dev servers, …) plus [your own custom ports](/docs/tools/security#custom-ports) with the labels you give them. Open services get a plain-English Risk Inspector with what each finding means and what to do about it
-- **Menu bar at a glance** — a popover with devices online, risk level, public IP and VPN, active alerts, and a live chart of your Mac's traffic. Closing the main window keeps Netfox running there
+- **Menu bar at a glance** — a popover with devices online, risk level, public IP and VPN, active alerts, the devices you watch, a live chart of your Mac's traffic and the connection check. Closing the main window keeps Netfox running there
 - **Wi-Fi visibility** — live RSSI / noise / SNR per network, channel + band, security mode, signal history chart for the selected AP, and a one-click jump to the devices on the currently-connected network
 - **Public IP + VPN awareness** — shows your network's outward face on the Overview, with a live chip when the connection is being tunnelled, orange when IPv6 goes around the tunnel
 - **Tagging** — right-click any device to give it a custom name and icon. Useful for the cryptic vendor-name rows ("Espressif Inc.") that mean nothing without context
@@ -54,6 +57,7 @@ And when a word gets in the way, there is a [glossary](/docs/glossary).
 - **Local Services** — what your own Mac is listening on, asked of the system instead of probed over the network. That distinction matters: a dev server bound to loopback genuinely refuses connections from anywhere else, so a network check calls it closed — accurately, and uselessly. Grouped into *only on this Mac* and *reachable from the network*, each row naming the process behind the port — and where your `/etc/hosts` gives the address a name, `3000` reads as `shop.local:3000`
 - **This Mac, pinned** — the Mac running Netfox is always at the top of the Devices list, with its current Wi-Fi/Ethernet badge
 - **Advanced Mode** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>M</Kbd>) — opt-in denser UI: MAC in the sidebar, Engine ID + ISO 8601 timestamps in the detail panel
+- **AI assistants** — let Claude Code, Codex, Claude Desktop, Cursor or another assistant ask Netfox about your network, through a `netfox` command, an Agent Skill or an MCP server. Read-only, off by default, masked in Demo Mode — see [AI Assistants](/docs/ai-assistants)
 - **Prometheus metrics endpoint** — an opt-in `/metrics` endpoint exposes open ports, device presence, last-seen times, throughput, and alert counts in the [Prometheus](https://prometheus.io) format, so homelab users can scrape it and chart it in Grafana. Off by default, localhost-bound, optional token — see [Integrations](/docs/integrations)
 - **Settings with a sidebar** — General · Notch (on a Mac with a notch) · Updates · Alerts · Security · Privacy · Integrations · Advanced, and About from the top
 - **No account, no cloud, no telemetry** — every observation lives on your Mac

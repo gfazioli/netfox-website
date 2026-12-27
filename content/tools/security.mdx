@@ -55,6 +55,8 @@ Once a device has been probed, it earns a coloured badge:
 
 Click the badge, or right-click the device and choose **Review Risks…**, to open the **Risk Inspector** — a plain-English explanation of every finding, including which port it's on and what to do about it. No security jargon.
 
+A device at medium or high risk is also in the [Suggestions](/docs/tools/suggestions) list, one row per machine, until you fix the finding or accept it.
+
 ![The Risk Inspector on a printer: FTP exposed still counts, with its Accept this risk button, and HTTP without HTTPS sits under Accepted with the day it was accepted and a Revoke button](/screenshot-risk-inspector.png)
 
 When [live inspection](/docs/tools/devices#looking-inside-a-service) has looked inside a flagged service, the finding gets sharper still. A database port isn't just "open" — Netfox tells you whether it actually answered **with no password**, turning a generic warning into a confirmed exposure. Turn on **Inspect services on demand** and then **Inspect automatically during scans** (Settings → Privacy, both off by default) and that check runs as part of the sweep, so a wide-open database is flagged the moment it's seen.

@@ -11,7 +11,7 @@ The **Devices** tool is the heart of Netfox — the live LAN device list, with a
 
 <KeyFacts>
 <Fact label="In Terminal">`arp -a` for the addresses, `dns-sd -B _airplay._tcp` for one kind of service at a time, `lsof -nP -iTCP -sTCP:LISTEN` for what your own Mac is listening on.</Fact>
-<Fact label="Talks to">Devices on the networks your Mac is attached to, and no others: [What discovery sends](#what-discovery-sends) lists every question it asks. The one thing it asks the internet is your public IP, shown above the list, at launch and when you refresh it: **Settings → Privacy → Detect public IP** turns that off. Makers come from a registry of around 53,000 address prefixes inside the app, so looking one up sends nothing.</Fact>
+<Fact label="Talks to">Devices on the networks your Mac is attached to, and no others: [What discovery sends](#what-discovery-sends) lists every question it asks, and [Suggestions](/docs/tools/suggestions) and the devices you [watch](#watching-a-device) add a few more. The one thing it asks the internet is your public IP, shown above the list, at launch and when you refresh it: **Settings → Privacy → Detect public IP** turns that off. Makers come from a registry of around 53,000 address prefixes inside the app, so looking one up sends nothing.</Fact>
 <Fact label="Needs">Local Network access, which macOS asks for the first time.</Fact>
 </KeyFacts>
 
@@ -50,8 +50,10 @@ Read-only is not silent. With nothing clicked, the device list sends the followi
 | An ICMP echo (`ping`) | each known address | every five minutes |
 | An HTTPS request for its name and its connection | each Google Cast device | every half hour once it has answered, every five minutes until then |
 | A connection to ports 4070, 55442 and 55443 | Amazon devices that announce nothing about themselves | until one is identified as an Echo: every quarter of an hour, or once a day after it refused |
+| 20 pings, for [Suggestions](/docs/tools/suggestions) | your router | every five minutes |
+| A short burst of pings, for [Suggestions](/docs/tools/suggestions) | a device about to be called unreliable or slow | before it is, and at most eight devices every quarter of an hour |
 
-The `.local`, Cast and Echo questions wait two minutes after launch, and none of them sends a password or changes a setting. Everything else — port checks, reading a service's banner, live inspection, the Web Viewer — happens only when you ask for it or turn it on. What leaves your network is listed on the [Privacy](/docs/privacy) page.
+The `.local`, Cast and Echo questions wait two minutes after launch, and none of them sends a password or changes a setting. A device you [watch](#watching-a-device) is also asked for an answer once a minute. Everything else — port checks, reading a service's banner, live inspection, the Web Viewer — happens only when you ask for it or turn it on. What leaves your network is listed on the [Privacy](/docs/privacy) page.
 
 ### When macOS keeps Netfox off your network
 
@@ -81,7 +83,7 @@ No password, no helper, no special privileges. A sweep is capped at 1,024 addres
 
 This Mac sits at the top, pinned, with its current Wi-Fi/Ethernet badge. Below: online devices first, then offline. **One row is one machine**: a Mac on a cable and on Wi-Fi at the same time is listed once, with its [other connections](#other-connections) in its details. A device that changes its private Wi-Fi address stays on its row too, once the new address answers to the same [local name](#local-name).
 
-Each row shows the device's name — your custom tag, the name a [Google Cast device](#google-cast-devices) gives itself, the name it announces, or the local name it answers to — with its vendor and IP, plus a dot: green online, gray offline. The icon says what kind of device it is, and an Apple device whose kind Netfox cannot work out shows the Apple logo rather than a question mark; [Devices that say nothing](#devices-that-say-nothing) covers the rest. A cable or Wi-Fi icon beside the dot says how a device is attached, where that is known: see [Network](#network).
+Each row shows the device's name — your custom tag, the name a [Google Cast device](#google-cast-devices) gives itself, the name it announces, or the local name it answers to — with its vendor and IP, plus a dot: green online, gray offline. The icon says what kind of device it is, and an Apple device whose kind Netfox cannot work out shows the Apple logo rather than a question mark; [Devices that say nothing](#devices-that-say-nothing) covers the rest. A cable or Wi-Fi icon beside the dot says how a device is attached, where that is known: see [Network](#network). An eye marks a device you [watch](#watching-a-device), and a light bulb one that a [suggestion](#suggestions-about-a-device) is about.
 
 On macOS 27 you can pull the list down to refresh it, the same as <Kbd>⌘</Kbd> <Kbd>R</Kbd>. With the list and the detail side by side, click a device and the arrow keys move through the list, with the detail following.
 
@@ -146,6 +148,9 @@ Click a device to open its details beside the map, or in its place when the wind
 
 Selecting any device opens a panel of sections, each covering one thing you might want to know. On the General tab every section folds: click its title to hide it, and it stays hidden on every device and after a restart, so a narrow window keeps to what you read.
 
+### Suggestions about a device
+When something about this device is worth a look, such as pings it misses, answers slower than its neighbours' or a connection that keeps dropping, the panel opens with the reason, and with **Dismiss** beside it. The section is there only when there is something to read. What Netfox looks at, and when a device is judged, is on the [Suggestions](/docs/tools/suggestions#how-a-device-is-judged) page.
+
 ### Identity
 MAC address, device kind (computer / phone / speaker / tablet / TV / printer / router / …), vendor, and the **Model** the device announces about itself. The **Services** row lists, in plain English, what the device offers on the network — AirPlay, file sharing, IPP printing, SSH, a web service, and so on — gathered from what each device advertises.
 
@@ -190,7 +195,7 @@ In **Advanced Mode** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>M</Kbd>) an extra *Engi
 ### Service inspector
 Turn on **Look up service info on open ports** (Settings → Privacy) and Netfox reads what a service *announces about itself* the moment it connects — the web server's response and page title on HTTP/HTTPS ports, the identification line an SSH server sends — and names the **product** behind it: a router's SSH shell, an HP printer, a NAS, a home-automation page. The recognised products appear together in a **Service inspector** section on the device's General tab, so a bare "port 8080 open" becomes "that's the printer's web admin".
 
-It only reads what the service volunteers — no login attempt, nothing intrusive — and it's off until you opt in.
+It only reads what the service volunteers — no login attempt, nothing intrusive — and it's off until you opt in. In [Demo Mode](/docs/settings#demo-mode) the section is hidden, since a server's name or a page's title can give the device away.
 
 ![The Service inspector naming the web product behind a printer's open port](/screenshot-device-inspector.png)
 
@@ -221,6 +226,9 @@ Netfox treats two connections as one machine when both answered to the same [loc
 
 Risk, alerts and the device counts are per machine: a port open on the cable counts for the machine even while it is listed under its Wi-Fi.
 
+### Watch
+Turn on **Watch this device** to be told when it stops answering, and when it is back. See [Watching a device](#watching-a-device).
+
 ### Link quality
 How long a small packet takes to reach the device and come back, measured from your Mac.
 
@@ -231,7 +239,7 @@ How long a small packet takes to reach the device and come back, measured from y
 | **Latency** | The fastest round trip of the burst — the cleanest read on what the path costs when nothing is in the way |
 | **Average** | The typical round trip |
 | **Variability** | How much the individual trips differed. Erratic timing is what makes calls stutter and streams rebuffer, even when the average looks fine |
-| **Packet loss** | How often the device didn't answer at all, across every check Netfox has stored — not just the last handful |
+| **Packet loss** | How often the device didn't answer over the last 24 hours. The stretches when it was away, or when Netfox was not measuring, are left out |
 
 **Measure now** runs a fresh burst on demand. Otherwise the panel fills in on its own: Netfox already checks whether each device is reachable on a regular round, and now keeps the timings from those checks. The chart appears once there are enough measurements to be a trend rather than two dots.
 
@@ -239,7 +247,7 @@ How long a small packet takes to reach the device and come back, measured from y
 This is **not** the device's Wi-Fi signal strength, and no app on your Mac can show you that. Signal is measured by whichever radio is receiving, so the only thing that knows how well your Apple TV hears your access point is the Apple TV. What Netfox measures is the path between your Mac and the device — which is the part you actually notice when something feels slow.
 </Callout>
 
-When the first reply of a burst takes far longer than the ones behind it, Netfox says so in plain words: that's a device letting its Wi-Fi radio sleep between frames and having to wake up to answer. It's normal for anything battery-powered, and without the explanation it reads as a problem. A mains-powered device on the same network shows no such gap.
+When the first reply of a burst takes far longer than the ones behind it, Netfox says so in plain words: that's a device letting its Wi-Fi radio sleep between frames and having to wake up to answer. It's normal for anything battery-powered, and without the explanation it reads as a problem. A mains-powered device on the same network shows no such gap. A device that misses pings, or answers them late, because it sleeps between them gets a note of its own: that saves power, and is not a fault.
 
 A device Netfox has no MAC address for, known only by the name and the services it announces, is not measured: Netfox couldn't tell whether the device answering at that address is still the same one. **Probe** is off for the same reason, and the panel says why.
 
@@ -495,8 +503,9 @@ Right-click any row in the device list:
 | **Refresh All** | Asks every discovery source for a fresh pass, as <Kbd>⌘</Kbd> <Kbd>R</Kbd> does |
 | **Explain Connection** | On the [map](#list-and-map) only: opens the popover that says how the device's line is known; not on the router |
 | **Add Tag…** | Opens a sheet to assign a custom name, kind and connection (overrides the name, icon and connection the device shows); **Edit Tag…** once it has one |
-| **Remove Tag** | Drops the whole tag (name, kind, connection and mute), so the device shows what the network reports again and its alerts come back |
+| **Remove Tag** | Drops the whole tag (name, kind, connection and mute), so the device shows what the network reports again and its alerts come back. A device you watch stays watched |
 | **Review Risks…** | Opens the device's [Risk Inspector](/docs/tools/security#risk-badges), the one place to accept a finding or revoke it; shown only on a device with a finding or an accepted one |
+| **Watch This Device** | Starts [watching](#watching-a-device) it; offered on what is meant to stay on, such as a router, a printer or a NAS. **Stop Watching** on any device you watch |
 | **Mute Alerts** | Stops the bell from firing for this device. Useful for noisy IoT that re-connects every few minutes; **Unmute Alerts** brings it back |
 
 ## Tagging
@@ -509,7 +518,40 @@ Click **Add Tag…** on a device whose hostname is meaningless ("Espressif Inc."
 - A custom kind — overrides the auto-detected device kind
 - A connection — Ethernet or Wi-Fi, for a device the network cannot tell you about, such as a mesh repeater on a cable; the row then shows the cable or Wi-Fi icon, and the detail's Network section says the same. On the map, answering **Cable** or **Wi-Fi** in a line's popover sets this for you: see [Why a line looks the way it does](#why-a-line-looks-the-way-it-does)
 
-Muting is a separate item in the device's context menu, **Mute Alerts**, kept with the tag. Tags survive across launches and are masked when [Demo Mode](/docs/settings#demo-mode) is on. Wipe them from **Settings → Privacy → Clear custom tags** if you ever want a fresh slate.
+Muting is a separate item in the device's context menu, **Mute Alerts**, kept with the tag. Tags survive across launches and are masked when [Demo Mode](/docs/settings#demo-mode) is on. Wipe them from **Settings → Privacy → Clear custom tags** if you ever want a fresh slate: the devices you watch stay watched.
+
+## Watching a device
+
+The NAS that holds your backups, the printer everyone uses, the little server in the cupboard: you find out they are down when you need them. **Watch** one, and Netfox checks it every minute, tells you when it stops answering, and tells you when it is back and how long it was away.
+
+Open the device and turn on **Watch this device** on its General tab, or right-click it and choose **Watch This Device**. The menu offers it for what is meant to stay on: routers, printers, home hubs, speakers, computers, and the boxes of makers such as Synology, QNAP or Raspberry Pi. You can watch a phone, a tablet, a laptop or a TV from its detail, but Netfox warns you first: they leave the network whenever they sleep, and each time would count as an outage. This Mac can't be watched. A machine with several connections is watched once.
+
+### When a device counts as offline
+
+**Three missed checks in a row**, which is about three minutes. The alert then gives the time of the first one: *Not answering since 14:32*. One lost packet is never an outage.
+
+Each check opens a connection to a port the device is known to have open, or sends three pings if there is none. A refused connection counts as an answer, since only a device that is on can refuse. Netfox never uses a printer's printing ports for this, because some printers wake up, or print, for whoever connects. It also makes sure the answer comes from that very device, and not from another one that took its address.
+
+Some silences are not outages, and are not counted: while your Mac sleeps, while Netfox is closed, while you are on another network, or while a VPN blocks your local network. If an outage began or ended in one of those gaps, the alert says the device was away *for at least* so long. And a device that has never answered raises no alert, because its silence would mean nothing: its status reads **No answer yet**, and probing its ports gives Netfox another way to ask.
+
+Watching doesn't keep your Mac awake.
+
+### Watching a service too
+
+A machine can be up while the thing you need on it is not. **Also watch a service** adds one of the device's open ports to the check: Netfox tells you when that port misses three checks in a row while the device itself still answers, and when it is back.
+
+If the port is a secure one, such as HTTPS on 443, Netfox also reads its certificate once a day, and tells you three weeks before it expires, and when it has.
+
+The list holds the ports a [scan](/docs/tools/security#running-a-scan) found open, so scan the device first.
+
+### Where you see it
+
+- a **notification**, and an entry in the inbox and the Alert History, when the device goes and when it returns;
+- the **Watch** section in its detail, with its state now: **Answering**, **Offline since…**, or why Netfox can't tell;
+- an eye beside its name in the list;
+- the **Watched** card in the [menu bar](/docs/menu-bar), with what is down first.
+
+**Settings → Alerts → [Notify about watched devices](/docs/settings#watched-devices)** turns the notifications off for all of them, and **Mute Alerts** for one. Both leave the states in the detail and in the menu bar.
 
 ## History timeline
 
@@ -537,6 +579,6 @@ When [Demo Mode](/docs/settings#demo-mode) is on:
 - MAC addresses lose the last three octets (vendor OUI survives)
 - IPv6 addresses lose everything past the first hextet
 - IPv4 stays visible — RFC 1918 ranges don't leak anything network-specific
-- Certificate details are hidden entirely — the name on a certificate is usually the device's own
+- Certificate details and the **Service inspector** are hidden entirely — the name on a certificate, or on a page, is usually the device's own
 
 The render-only masking is enough for safe screenshots; the underlying store is never touched.

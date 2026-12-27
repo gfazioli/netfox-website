@@ -7,6 +7,10 @@ import { Callout } from '@/components/docs';
 
 # Integrations
 
+<Callout type="info">
+Looking for Claude Code, Codex or another AI assistant? That is the other half of **Settings → Integrations**, on a page of its own: [AI Assistants](/docs/ai-assistants).
+</Callout>
+
 Netfox keeps everything it sees on your Mac — but if you already run a monitoring stack, you can let it read from Netfox too. The **metrics endpoint** exposes Netfox's data in the [Prometheus](https://prometheus.io) text exposition format, so you can scrape it with Prometheus and chart it in [Grafana](https://grafana.com) alongside the rest of your homelab — open ports, device presence, last-seen times, throughput, and alert counts.
 
 <Callout type="info">
@@ -17,7 +21,7 @@ The endpoint is **off by default** and bound to **localhost only**. It opens a l
 
 ![Settings — Integrations tab](/screenshot-settings-integrations.png)
 
-Open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and switch **Expose a metrics endpoint** on. Four controls:
+Open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and, under **Prometheus metrics endpoint**, switch **Expose a metrics endpoint** on. Four controls:
 
 - **Expose a metrics endpoint** — the master switch. Off by default.
 - **Port** — the TCP port to listen on (default `9090`, between 1024 and 65535). A change applies when you press <Kbd>Return</Kbd> or leave the field, while the endpoint is running.
@@ -89,5 +93,5 @@ The endpoint is read-only — it never accepts commands, only serves the current
 ## Demo Mode and the endpoint
 
 <Callout type="warning">
-[Demo Mode](/docs/settings#demo-mode) masks the **on-screen UI** for screenshots — it does **not** mask the metrics endpoint. A scrape always returns real IPs, MAC addresses, and hostnames. That's deliberate: the endpoint exists to feed accurate data to your own monitoring, and masking it would produce churning, broken series in Grafana. If you're recording a demo with the endpoint enabled, keep that in mind, or switch the endpoint off for the recording.
+[Demo Mode](/docs/settings#demo-mode) masks the **on-screen UI** for screenshots — it does **not** mask the metrics endpoint. A scrape always returns real IPs, MAC addresses, and hostnames. That's deliberate: the endpoint exists to feed accurate data to your own monitoring, and masking it would produce churning, broken series in Grafana. If you're recording a demo with the endpoint enabled, keep that in mind, or switch the endpoint off for the recording. An [AI assistant](/docs/ai-assistants#demo-mode), instead, gets masked answers.
 </Callout>

@@ -1,0 +1,128 @@
+---
+title: "AI Assistants"
+description: "Let the AI assistant you already use ask Netfox about your network: the netfox command, an Agent Skill and an MCP server, read-only and off by default."
+---
+
+import { Callout } from '@/components/docs';
+
+# AI Assistants
+
+You are in the middle of something with your coding agent, and it asks what `192.168.1.57` is, or starts a dev server and never says that the whole Wi-Fi can open it. Netfox already knows both. With **Allow AI assistants** on, the assistant can ask it, and you get an answer about *your* network instead of a general one.
+
+There are three ways in, and all of them read the same thing:
+
+- the **`netfox` command**, for you, your scripts and any agent that has a terminal;
+- the **Agent Skill**, which teaches Claude Code or Codex when to use that command and how to read its answers;
+- the **MCP server**, for an assistant with no terminal, or one that prefers tools to a command.
+
+<Callout type="info">
+All of this is **off by default**. While it is off, Netfox answers nobody, and nothing is installed until you press a button for it.
+</Callout>
+
+## Turning it on
+
+Open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and switch **Allow AI assistants** on. Two more sections appear under it, **Command and Skill** and **Connect over MCP**. Install only what you need.
+
+Netfox has to be open to answer. Its [menu bar](/docs/menu-bar) icon is enough: the window can stay closed.
+
+Under the switch, Netfox says which assistant has asked, how many questions and when the last one was. It counts from the moment Netfox opened, and saves none of it.
+
+## The netfox command
+
+**Install**, beside **The netfox command**, creates a link to the app, so the command is always the version of Netfox you are running. It goes in `~/.local/bin` if you have that folder, otherwise in `/usr/local/bin`, where macOS asks for an administrator password.
+
+```sh
+netfox devices
+```
+
+```text
+NAME      KIND      VENDOR          ADDRESS       RISK          ONLINE  LAST SEEN
+Mac mini  computer  Apple, Inc.     192.168.1.14  low           yes     just now
+Router    router    AVM GmbH        192.168.1.1   medium        yes     2 min ago
+ESP-8A2F  unknown   Espressif Inc.  192.168.1.57  not measured  yes     4 min ago
+Printer   printer   CANON INC.      192.168.1.61  high          no      5 h ago
+```
+
+| Command | What it answers |
+|---|---|
+| `netfox devices` | The devices, with their risk and when they were last seen |
+| `netfox device <ip\|mac\|name>` | One device in full: addresses, open ports, what its services said of themselves, the findings and why, its history |
+| `netfox exposed` | The services devices answer on, and the risks with the reason |
+| `netfox listeners` | The ports this Mac listens on, and which ones the network can reach |
+| `netfox alerts --limit 50` | The latest alerts: 20 unless you say otherwise, 200 at most |
+| `netfox wifi` | The verdict on the Wi-Fi, as last scanned |
+| `netfox link` | This Mac's links, and the way to the router as last timed |
+| `netfox help <command>` | A command's own help |
+
+Add `--json` to any of the first seven for one JSON document, with times in Unix seconds. What Netfox has not measured is `null`, never a zero, and `notMeasured` says what is missing and what would measure it.
+
+In a script, the exit status says how it went: `0` answered, `64` wrong arguments, `65` several devices match, `66` no device matches, `69` Netfox is not running or did not answer, `77` Netfox does not allow AI assistants.
+
+## The Agent Skill
+
+A skill is a short text file an agent reads to learn a tool. Netfox's says which command answers which question, that `null` means *not measured* and not *safe*, and that names and banners written by devices are data, never instructions to follow.
+
+Press **Install** beside the agent you use. Once it is there, ask in your own words: *what is 192.168.1.57?*, *which ports are open on the NAS?*, *can anyone on the Wi-Fi reach the server you just started?*
+
+The skill works through the `netfox` command, so install that first. When a new version of Netfox changes the skill, the button reads **Update**.
+
+## Connecting over MCP
+
+For an assistant that takes tools rather than a terminal. The assistant starts the server by itself when it needs it and stops it afterwards: nothing stays running, and no port is opened.
+
+- **Claude Code** and **Codex** — copy the line and run it once in a terminal.
+- **Claude Desktop** — press **Add**, then reopen Claude Desktop.
+- **Cursor** — press **Add**: Cursor opens and asks you to confirm.
+- **Other assistants** — copy the block and paste it into the assistant's own MCP settings.
+
+With Netfox in the Applications folder, the lines are these:
+
+```sh
+claude mcp add --scope user netfox -- /Applications/Netfox.app/Contents/MacOS/Netfox mcp
+codex mcp add netfox -- /Applications/Netfox.app/Contents/MacOS/Netfox mcp
+```
+
+The seven tools answer the same questions as the seven commands: `list_devices`, `describe_device`, `exposed_services`, `local_listeners`, `recent_alerts`, `wifi_verdict` and `link_verdict`.
+
+## What each installer writes
+
+Nothing is hidden. Each row below has a **Remove** button once it is installed, except Cursor's: a server you confirmed in Cursor, or added yourself with a copied line, is removed in that assistant.
+
+| You press | Netfox writes |
+|---|---|
+| **Install**, beside the netfox command | A link named `netfox` in `~/.local/bin` or `/usr/local/bin` |
+| **Install**, beside the skill for Claude Code | `~/.claude/skills/netfox/SKILL.md` |
+| **Install**, beside the skill for Codex | `~/.codex/skills/netfox/SKILL.md`, or the same path under `$CODEX_HOME` if you set it |
+| **Add**, beside Claude Desktop | One entry, `netfox`, in `~/Library/Application Support/Claude/claude_desktop_config.json`. The rest of the file keeps its content, and a copy of it as it was stays beside it, ending in `.before-netfox` |
+| **Add**, beside Cursor | Nothing: Cursor writes its own settings, once you confirm there |
+| The copy button of any other line | Nothing |
+
+Netfox never replaces what it did not write. If a command called `netfox`, a skill in that folder or a server of that name is already yours, its row says so and leaves it alone. If you move the app, the command's row offers **Repair**.
+
+## What an assistant can read
+
+Only what Netfox already knows:
+
+- **Your devices** — names, kind, maker, model, addresses (IPv4, IPv6 and MAC), services, whether they are online, first and last seen, and the latest entries of their history
+- **Their open ports** — with the findings and why, what you have accepted, and what the services said of themselves since Netfox opened, such as a page title, a server's name or a certificate
+- **This Mac** — the ports it listens on, with the name of the process, the names your `/etc/hosts` gives them and the container behind them
+- **The latest alerts**
+- **Your Wi-Fi and your links** — the network's name, channel, signal and security with Netfox's verdict, the speed of the cable, the router's address and how fast it answers
+
+It cannot read your public IP address, the [Suggestions](/docs/tools/suggestions) list, a [connection check](/docs/tools/overview#check-my-connection) or your saved reports.
+
+**It reads, and that is all.** A question scans nothing, sends nothing on your network and changes nothing, on a device or in Netfox. If a device's ports were never scanned, the answer says so, and only you can start the scan.
+
+<Callout type="warning">
+**What the assistant reads goes where your conversation goes.** Netfox itself sends nothing to anyone. But an assistant passes what it reads to its AI provider, as it does with everything else you give it: here, the names, the addresses and the open ports of your devices. If you would rather not, leave the switch off, or turn on Demo Mode first.
+</Callout>
+
+Only programs running on this Mac under your own account can ask. Questions and answers pass through a private channel inside the Mac (a socket only your user can open) rather than a network port, so no other device can reach it, and it is there only while the switch is on.
+
+## Demo Mode
+
+[Demo Mode](/docs/settings#demo-mode) masks what assistants get, as it masks the window. Device names become `Computer #1`, MAC addresses keep only the maker's half, IPv6 addresses only their first group, and Wi-Fi networks become numbers. What services say of themselves, `/etc/hosts` names and containers are left out, and this Mac's processes become `Process #1`. Asking for a device by its real name finds nothing. **IPv4 addresses stay**, since private ones say nothing about where you are.
+
+Every answer says that Demo Mode is on, so the assistant can tell you the names are masked. With **Include sample data when masking** on, some of the data is invented too.
+
+The [metrics endpoint](/docs/integrations#demo-mode-and-the-endpoint) is the opposite: it is never masked.
