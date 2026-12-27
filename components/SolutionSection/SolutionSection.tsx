@@ -53,7 +53,7 @@ const transforms = [
     pillColor: 'teal',
   },
   {
-    before: 'unknown · Ac:DE:48:23:6f:1a',
+    before: 'unknown · 3c:22:fb:23:6f:1a',
     after: 'Apple · AirPlay speaker · “Living Room”',
     pill: 'Online',
     pillColor: 'teal',
@@ -97,7 +97,7 @@ const devices = [
     name: 'ESP-8A2F',
     detail: 'Espressif · web server on :80 · “lighttpd”',
     state: 'Open :80',
-    stateColor: 'yellow',
+    stateColor: 'orange',
     online: true,
     risk: true,
   },
