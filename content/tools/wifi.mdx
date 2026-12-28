@@ -88,8 +88,8 @@ Which room is the problem? Further down the same page, **Rooms** tests them one 
 
 {/* SCREENSHOT TO ADD: /screenshot-wifi-rooms.png
     The Rooms section of the same page, in Demo Mode with sample data: the 5 GHz table with
-    Good, Fair and Weak rooms, the 2.4 GHz table under it with the room reached through
-    another access point, and the line that suggests a repeater or mesh node.
+    Good, Fair and Weak rooms, one of them reached through another access point, the
+    2.4 GHz table under it, and the line that suggests a repeater or mesh node.
     Suggested alt: "Rooms: each tested room with its signal, link rate, router and verdict,
     one table for each band" */}
 
@@ -109,8 +109,8 @@ When two or more rooms come out weak, Netfox names them and suggests a repeater 
 
 Some readings are kept apart:
 
-- **No verdict.** If the access point, the band or the channel changes during the test, one number would mix two links. Netfox says which of them changed, and gives no verdict.
-- **Another access point.** A room served by a different access point than most is marked. This one needs [Location access](#location-permission).
+- **No verdict.** If the access point, the band or the channel changes during the test, one number would mix two links. Netfox says which of them changed, and gives no verdict. If the room already had one, it keeps it.
+- **Another access point.** A room served by a different access point than most rooms in its table is marked. This one needs [Location access](#location-permission).
 - **More than 30 days old.** The reading turns grey, goes last and counts for no advice. Test the room again before you rely on it.
 
 The menu on each room has **Test Again**, which replaces its reading, **Rename…** and **Delete…**. The page shows only the rooms of the network you're on.
