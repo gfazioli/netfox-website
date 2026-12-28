@@ -19,7 +19,7 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <sparkle:version>1254</sparkle:version>
             <sparkle:shortVersionString>0.64.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink sparkle:edSignature="3TbZYWHpNmu9VbcnZVQlwbRzjvT6kg+fajULsaNgSQvIgf6jYW3TFshWicqwbG7IfE0axyFp6xis/zaaZH54Aw==" sparkle:length="3504">https://netfox.app/release-notes/0.64.0.html</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink sparkle:edSignature="K/LsVOlPzDdN0aFI+0h95krPubQ8CfK8rzVGT5/o5NbcwebWgeM64IS1uTDFptOnZGcZ2+7eMK4eiGv9ZTprBw==" sparkle:length="3496">https://netfox.app/release-notes/0.64.0.html</sparkle:releaseNotesLink>
             <enclosure
                 url="https://github.com/gfazioli/netfox-website/releases/download/v0.64.0/Netfox-0.64.0.dmg"
                 sparkle:edSignature="vAX3wv28goZTuWVLxlUCA7DIAozpjt03d2q86aqxVdUiCiJ+R4dLbQ5QP664DZwApfaGtl6m9h4myOSeYR55BA==" length="22833042"
@@ -951,6 +951,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: B22PjX0Sffyffvvmrl8s3Ws/oBr6k/+A7hMEjUNkPq3tKiflxXp0rZxaFaTV1jXhmseZ0EofofzdgV1p6mRjDw==
+edSignature: lSMlu26rB+pzdgwBvmZlTfg/FEBhihBREWOX0Md1lS4dBPWN0O3eXG4IPfvyo4TQVUYp1N9Nv+jXk/GOsvx6DA==
 length: 67857
 -->
