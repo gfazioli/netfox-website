@@ -97,7 +97,7 @@ const tourFrames: TourFrame[] = [
     alt: 'Netfox — the Wi-Fi tool: every network in range with its security, channel and signal, and a live signal chart for the selected one',
     eyebrow: 'Wi-Fi',
     title: 'Every network in range, and how yours is holding up.',
-    body: 'Your own Wi-Fi gets a score out of 10 for the last 24 hours, with what cost points, and a test you run room by room. Around it is every network your Mac can hear, its security graded by colour, its channel and band, and a live signal history for each one. Pick one to join it from there, and when yours is struggling and a network your Mac already knows is clearly stronger where you are, Netfox says so. A hidden network still tells you who made the access point. Only the list needs Location access, because macOS keeps network names behind it.',
+    body: 'Your own Wi-Fi gets a score out of 10 for the last 24 hours, the reasons it lost points, and a test you run room by room. Around it is every network your Mac can hear, its security graded by colour, its channel and band, and a live signal history for each one. Pick one to join it from there, and when yours is struggling and a network your Mac already knows is clearly stronger where you are, Netfox says so. A hidden network still tells you who made the access point. The list needs Location access, because macOS keeps network names behind it.',
     href: '/docs/tools/wifi',
     linkLabel: 'How the Wi-Fi tool reads',
   },
