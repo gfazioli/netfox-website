@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netfox 0.65.0: Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #f76707;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Netfox 0.65.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>Netfox 0.65.0 scores this Mac's Wi-Fi over the last 24 hours, says what cost points, and tests it room by room.</p>
+<h2>This Mac's Wi-Fi</h2>
+<ul>
+<li>A new row above the network list opens a score out of 10 for the last 24 hours, with a strip of the day in quarters of an hour. Time with nothing measured is a gap, never a zero.</li>
+<li>"What cost points" lists up to four reasons, each with its points and its numbers: signal headroom, time spent weak, link rate and reaching the router. They add up exactly to what is missing from 10.</li>
+<li>Netfox measures while it is open, also with its window closed. The first score takes an hour on Wi-Fi.</li>
+<li>It is about this Mac's own link, not every device on your network, and it doesn't test your internet connection.</li>
+</ul>
+<h2>Rooms</h2>
+<ul>
+<li>Type a room's name, press Test This Room and stay there for about 25 seconds. Each room gets its signal, link rate, channel, router answer time and a verdict: Good, Fair or Weak. If the link changes during the test, there is no verdict and Netfox says why.</li>
+<li>Rooms are compared within one band only. When two or more come out weak, Netfox names them and suggests a repeater or a mesh node partway to the router.</li>
+<li>It is not a heat map, and it draws no floor plan.</li>
+</ul>
+<h2>Without Location access</h2>
+<ul>
+<li>The score and the room test work without it. The list of networks needs it, and so does telling which access point this Mac is on.</li>
+<li>Without Location access, the Wi-Fi tool opens on this Mac's own Wi-Fi instead of a permission request. With no connected network it does the same, instead of opening on a neighbour's.</li>
+</ul>
+<h2>Privacy</h2>
+<ul>
+<li>The readings stay on this Mac for 7 days, with no network name and no address in them. Rooms keep the name you typed, their readings and the hardware address of your router and, with Location access, of the access point, until you delete them. Forget All Devices erases both.</li>
+</ul>
+<h2>Integrations</h2>
+<ul>
+<li>The switch in Settings → Integrations is now "Allow AI assistants and Raycast". Same permission, still off by default.</li>
+<li>With that switch on, answers about open services now include the device's MAC address, so two devices with one name are told apart. Demo Mode masks it.</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>If the Mac running Netfox is a MacBook with a recent Apple chip, it is now shown as a laptop, not as a desktop computer.</li>
+<li>The router is no longer timed during one of Netfox's own Wi-Fi scans. With the Wi-Fi tool open, those scans could make a quick router look slow.</li>
+<li>Demo Mode now also masks this Mac's public DNS servers and the labels you gave to custom ports, and the device search no longer matches the names and addresses it hides.</li>
+<li>Check My Connection no longer says that a site can be at fault: it tells the Wi-Fi, the router and the provider apart.</li>
+</ul>
+</body>
+</html>
