@@ -158,7 +158,7 @@ The **Privacy & Storage** rows each wipe one kind of stored data, with a confirm
 
 Set apart in its own **Reset everything** section:
 
-- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, the Wi-Fi samples with the networks' hardware addresses, the devices you watch, the suggestions you dismissed, the last connection check, and the saved [network reports](/docs/tools/reports), which name your devices — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
+- **Forget all devices** — the full reset. Wipes *every* store at once — devices, activity and latency, alerts, tags, port history, the Wi-Fi samples with the networks' hardware addresses, the readings of [this Mac's Wi-Fi](/docs/tools/wifi#this-macs-wi-fi) and the rooms you tested, the devices you watch, the suggestions you dismissed, the last connection check, and the saved [network reports](/docs/tools/reports), which name your devices — so it sits on its own, away from the targeted clears above. Devices on the network rediscover on the next pass, but everything you'd saved about them is gone.
 
 <Callout type="warning">
 These actions are immediate and irreversible. Netfox keeps no hidden backup — once you confirm, the local store loses those rows for good.
@@ -170,7 +170,7 @@ Lets other programs on your side read what Netfox knows. Both ways are off by de
 
 ### AI Assistants
 
-- **Allow AI assistants** — lets the AI assistant or coding agent you use on this Mac ask Netfox about your network. Once it is on, **Command and Skill** installs the `netfox` command and the Agent Skill, and **Connect over MCP** connects the assistants that prefer it. Under the switch you see who has asked since Netfox opened, and how many times.
+- **Allow AI assistants and Raycast** — lets the AI assistant or coding agent you use on this Mac ask Netfox about your network. Once it is on, **Command and Skill** installs the `netfox` command and the Agent Skill, and **Connect over MCP** connects the assistants that prefer it. Under the switch you see who has asked since Netfox opened, and how many times.
 
 What each installer writes, what an assistant can read and what goes to its provider: [AI Assistants](/docs/ai-assistants).
 
@@ -192,9 +192,9 @@ The Advanced tab consolidates every power-user knob. Visiting the tab is itself 
 
 ### Demo Mode
 
-- **Demo mode (screenshot-safe)** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd>, also **View → Demo Mode**) — masks identifying information in the UI so screenshots and screen-shares are safe to publish. Device names collapse to `Computer #1`/`Phone #2`/…, MAC addresses lose the last three octets (the OUI vendor prefix survives), IPv6 loses everything past the first hextet, and Wi-Fi SSIDs become `Network #N`. An [AI assistant](/docs/ai-assistants#demo-mode) you connected gets the same masked names; the [metrics endpoint](/docs/integrations#demo-mode-and-the-endpoint) does not.
+- **Demo mode (screenshot-safe)** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd>, also **View → Demo Mode**) — masks identifying information in the UI so screenshots and screen-shares are safe to publish. Device names collapse to `Computer #1`/`Phone #2`/…, MAC addresses lose the last three octets (the OUI vendor prefix survives), IPv6 loses everything past the first hextet, Wi-Fi SSIDs become `Network #N`, and the [rooms you tested](/docs/tools/wifi#testing-your-rooms) become `Room #1`. An [AI assistant](/docs/ai-assistants#demo-mode) you connected gets the same masked names; the [metrics endpoint](/docs/integrations#demo-mode-and-the-endpoint) does not.
 - **Render-only.** The underlying device, port, and alert stores are untouched — flip Demo Mode off and the real values reappear instantly. No data is rewritten: a finding accepted or revoked in the Risk Inspector while Demo Mode is on lasts until you leave it, and is never saved.
-- **Include sample data when masking** — fills the Ports tab, This Mac's Local Services, the risk badges and the alert inbox with invented results, so a screenshot looks like a scanned network without scanning yours. One of your devices is also shown without its MAC address, the way Netfox shows a device it knows only by its name. Only while Demo Mode is on; nothing is stored. Off by default.
+- **Include sample data when masking** — fills the Ports tab, This Mac's Local Services, the risk badges and the alert inbox with invented results, and This Mac's Wi-Fi with an invented day and invented rooms, so a screenshot looks like a scanned network without scanning yours. One of your devices is also shown without its MAC address, the way Netfox shows a device it knows only by its name. Only while Demo Mode is on; nothing is stored. Off by default.
 
 ### Discovery — Offline detection
 

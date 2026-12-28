@@ -19,7 +19,7 @@ The app is organised as six focused tools you switch between from the left sideb
 
 - [**Overview**](/docs/tools/overview) — a landing dashboard that summarises devices, risk posture, your public IP, and the alert inbox in one screen
 - [**Suggestions**](/docs/tools/suggestions) — what is worth a look on your network, and why: a cable slower than its port, a crowded channel, a device that keeps dropping off
-- [**Wi-Fi**](/docs/tools/wifi) — every Wi-Fi network your Mac can see, with live signal-strength history, channel, band, and security mode
+- [**Wi-Fi**](/docs/tools/wifi) — every Wi-Fi network your Mac can see, with live signal-strength history, channel, band, and security mode, and a score for your own over the last 24 hours
 - [**Devices**](/docs/tools/devices) — the full LAN device list, with a detail panel per device showing identity, network, history, and open services
 - [**Security**](/docs/tools/security) — port-probe results and risk badges for every reachable device, plus a one-click *Scan All Devices*
 - [**Optimization**](/docs/tools/optimization) — preview of the module wave still to come (Bandwidth monitor → Speed test)
@@ -49,7 +49,7 @@ And when a word gets in the way, there is a [glossary](/docs/glossary).
 - **Network reports** — a week, a month or any run of days in one report: new devices, returns, port changes, new risks and the devices still at risk. Made on a schedule or when you ask, saved on your Mac, exported as PDF or CSV and anonymized when it goes to someone else. See [Network Reports](/docs/tools/reports)
 - **Security checks** — TCP port probes against the well-known home-security set (SSH, Telnet, RDP, VNC, SMB, HTTP/HTTPS, MQTT, MySQL/PostgreSQL/Redis/MongoDB, common dev servers, …) plus [your own custom ports](/docs/tools/security#custom-ports) with the labels you give them. Open services get a plain-English Risk Inspector with what each finding means and what to do about it
 - **Menu bar at a glance** — a popover with devices online, risk level, public IP and VPN, active alerts, the devices you watch, a live chart of your Mac's traffic and the connection check. Closing the main window keeps Netfox running there
-- **Wi-Fi visibility** — live RSSI / noise / SNR per network, channel + band, security mode, signal history chart for the selected AP, and a one-click jump to the devices on the currently-connected network
+- **Wi-Fi visibility** — live RSSI / noise / SNR per network, channel + band, security mode, signal history chart for the selected AP, and a one-click jump to the devices on the currently-connected network. Your own link gets a score out of 10 for the last 24 hours, with what cost points, and a test for each room. See [This Mac's Wi-Fi](/docs/tools/wifi#this-macs-wi-fi)
 - **Public IP + VPN awareness** — shows your network's outward face on the Overview, with a live chip when the connection is being tunnelled, orange when IPv6 goes around the tunnel
 - **Tagging** — right-click any device to give it a custom name and icon. Useful for the cryptic vendor-name rows ("Espressif Inc.") that mean nothing without context
 - **Probe on demand** — right-click → *Probe This Device* (refresh online state) or *Probe Ports* (re-run the security check) without waiting for the next pass
@@ -70,6 +70,6 @@ And when a word gets in the way, there is a [glossary](/docs/glossary).
 - macOS 15.6 (Sequoia) or later
 - A local network — Wi-Fi, Ethernet, or anything macOS reports as an interface with a subnet
 - Local Network access, which macOS asks for the first time Netfox looks for devices; if it is off, Netfox says so over Devices and Security, with the way to turn it on
-- For the Wi-Fi tool, macOS requires Location permission to expose SSID details — the first time you open the tool, Netfox points you to the Location Services switch in System Settings
+- Location permission, only for the list of networks in the Wi-Fi tool: macOS keeps their names behind it. The first time you open the tool, Netfox points you to the switch in System Settings. The score of your own Wi-Fi and the room test work without it
 
 See [Getting Started](/docs/getting-started) for the first-launch walkthrough, [Security](/docs/tools/security) for what the Security tool checks and why, [Settings](/docs/settings) for the full preferences reference, [Keyboard Shortcuts](/docs/keyboard-shortcuts) for the (small) keyboard surface, and [Roadmap](/docs/roadmap) for what's coming next.

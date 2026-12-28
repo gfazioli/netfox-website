@@ -59,7 +59,7 @@ export const faqItems = [
     value: 'wifi-location',
     question: 'Why does the Wi-Fi tool ask for Location permission?',
     answer:
-      'Apple gates SSID details behind Location permission at the macOS level — without it, the system returns empty network names. Netfox uses location only to read the Wi-Fi neighbour list; it never reads your coordinates. It does keep the signal of each access point it saw, by hardware address (BSSID), for 7 days, on your Mac. If you decline, the Wi-Fi tool shows a one-click button to open Location Settings and waits.',
+      'For the list of networks: macOS shows their names only to apps with Location access. Netfox uses location only to read the networks around you and the access point your Mac is on; it never reads your coordinates. It does keep, on your Mac, the signal of each access point it saw, by hardware address (BSSID), for 7 days, and the access point of each room you test, until you delete that room. If you decline, only the list is missing, with a button in its place to open Location Settings: the score of your own Wi-Fi and the room test work without it.',
   },
   {
     value: 'privacy',

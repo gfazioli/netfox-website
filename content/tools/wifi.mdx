@@ -1,6 +1,6 @@
 ---
 title: "Wi-Fi Scanner"
-description: "Scan every Wi-Fi network your Mac can see with Netfox, and join one: live signal, channel, band, security, filters, search and a signal chart."
+description: "Scan every Wi-Fi network your Mac can see and join one, score your own Wi-Fi over the last 24 hours, and test it room by room."
 ---
 
 import { Callout } from '@/components/docs';
@@ -9,10 +9,12 @@ import { Callout } from '@/components/docs';
 
 The **Wi-Fi** tool shows every wireless network the Mac's radio can currently see, with live signal-strength history, channel/band info, and security mode at a glance — and lets you join one of them without leaving Netfox.
 
+It also answers for your own. [This Mac's Wi-Fi](#this-macs-wi-fi) scores the last 24 hours out of 10 and says what cost points, and [a test for each room](#testing-your-rooms) shows where the signal holds up.
+
 <KeyFacts>
 <Fact label="In Terminal">`system_profiler SPAirPortDataType` lists the networks around you with their channel, signal and noise, once per run. On macOS 27 it prints every network name as `<redacted>`.</Fact>
-<Fact label="Talks to">No device and no server. macOS scans the air every few seconds while the tool is open, and Netfox reads what it heard. When you join a network, the password goes to macOS.</Fact>
-<Fact label="Needs">[Location permission](#location-permission), which is how macOS guards the network names.</Fact>
+<Fact label="Talks to">Your router, and nothing past it. A [room test](#testing-your-rooms) pings it, and the day's score uses the pings Netfox already sends it every five minutes. For the list, macOS scans the air every few seconds while the tool is open, and Netfox reads what it heard. When you join a network, the password goes to macOS.</Fact>
+<Fact label="Needs">[Location permission](#location-permission) for the list of networks, because that is how macOS guards their names. The score and the room test work without it.</Fact>
 <Fact label="Exports">One network's data, as JSON.</Fact>
 </KeyFacts>
 
@@ -20,15 +22,112 @@ The **Wi-Fi** tool shows every wireless network the Mac's radio can currently se
 
 ## Location permission
 
-<Callout type="warning">
-The first time you open the Wi-Fi tool, it asks for **Location access**: **Grant Access** takes you to the Location Services switch in System Settings. SSID details (network names, BSSIDs, encryption modes) are gated behind that permission at the system level — without it, the system returns empty network names and the tool can't render anything useful.
-</Callout>
+Only the list of networks needs it. macOS shows the names of nearby networks only to apps with **Location access**, so without it the list's place says **The list needs Location access**. **Open Location Settings** takes you to the switch in System Settings: flip it, and the scan starts immediately.
 
-Netfox uses location *only* to read the Wi-Fi neighbour list. It never reads your coordinates, so it has none to store or send. What it does keep, on your Mac and for 7 days, is the signal of each access point it saw, by hardware address (BSSID). It stops requesting the permission once granted. If access is off, the Wi-Fi tool shows a one-click *Open Location Settings* button and waits; flip the toggle and the scan starts immediately.
+Everything about your own link works either way. Without access the tool opens on [This Mac's Wi-Fi](#this-macs-wi-fi), with its score and its [rooms](#testing-your-rooms). One thing is lost there: Netfox can't see which access point this Mac is on, so it can't tell when that changes during a test or between rooms.
+
+Netfox uses location *only* to read the networks around you and the access point this Mac is on. It never reads your coordinates, so it has none to store or send. What it does keep, on your Mac, is the signal of each access point it saw, by hardware address (BSSID), for 7 days, and the access point of each room you test, until you delete that room. It stops requesting the permission once granted.
+
+## This Mac's Wi-Fi
+
+The row above the list, **This Mac's Wi-Fi**, opens a page about your own link. At the top is a score out of 10 for the last 24 hours, with one word beside it: **Good** from 7.5 up, **Fair** from 5 to 7.4, **Weak** under 5.
+
+{/* SCREENSHOT TO ADD: /screenshot-wifi-quality.png
+    The Wi-Fi tool with the row This Mac's Wi-Fi selected and its page open, in Demo Mode
+    with sample data: the score, the strip of the day with bars of every level and at least
+    one dashed gap (On a cable, Not measured), and the lines under What cost points.
+    Suggested alt: "This Mac's Wi-Fi: the score of the last 24 hours, the strip of the day
+    with its gaps, and what cost points" */}
+
+The tool opens on the network you're on. When there is none, or without [Location access](#location-permission), it opens on this page instead.
+
+### The day in quarters of an hour
+
+Under the score, a strip shows the day one quarter of an hour at a time. Point at one for its numbers.
+
+Time with nothing measured is a dashed gap, never a zero, and it neither helps nor hurts the score. A gap says why it is there: **On a cable**, **Another network**, **No network** or **Not measured**. The last one covers both a sleeping Mac and a closed Netfox, because Netfox can't tell them apart.
+
+### What cost points
+
+The score starts at 10, and up to four things take points away. **What cost points** gives each a line of its own, with the points it took and the numbers behind them, such as *The signal was usually 18 dB above the noise, which leaves little room for a wall or a closed door.* The points add up exactly to what is missing from 10.
+
+| What | Counts for | What takes points away |
+|---|---|---|
+| **Signal headroom** | 4 | How far the signal is above the noise, its [SNR](/docs/glossary#rssi-noise-and-snr). From 25 dB up it loses nothing |
+| **Time spent weak** | 2 | How long the signal was under 15 dB. When one stretch holds at least half of that time, the line says between which hours |
+| **Link rate** | 2 | The best rate of each quarter of an hour, against what one stream of that Wi-Fi generation and channel width can do |
+| **Reaching the router** | 2 | How the router answers pings: too slowly, or not every time |
+
+The link rate is the best one and never an average, because a Wi-Fi radio at rest lowers its rate on the same signal. A part Netfox can't read is left out, and the page says so: some routers never answer pings, for example.
+
+The weights are a choice, not a measurement. The signal counts most because a weak one also slows the link down and loses packets.
+
+### How it is measured
+
+Netfox reads the signal and the link rate once a minute, and times the router every five, for as long as it is open, even with its window closed. It takes these readings anyway for the [Suggestions](/docs/tools/suggestions) list, so the score adds none. There is no internet test: nothing past the router is measured.
+
+Three things are not in the score:
+
+- **Your other devices.** It is about this Mac's own link. A phone or a TV in another room has its own.
+- **Other networks.** Only the network this Mac is on now is scored. The hours it spent on another one are left out.
+- **The neighbours.** Netfox hears the networks around you only while this tool is open, so a crowded channel costs no points. [Is my Wi-Fi the problem?](#is-my-wi-fi-the-problem) answers that for this moment, and it can call the channel busy on a day that scored well.
+
+### When there is no score
+
+The first score takes 60 minutes measured on Wi-Fi. Until then the page says **No score yet**, with a bar that fills as the minutes come in.
+
+On a cable it says **This Mac is on a cable** and gives no score, even when Wi-Fi is joined too. With Wi-Fi off, or on and not joined to a network, it says that instead. The strip stays under it, as long as something was measured in the last 24 hours.
+
+## Testing your rooms
+
+Which room is the problem? Further down the same page, **Rooms** tests them one at a time:
+
+1. Carry your Mac to a room, type the room's name and press **Test This Room**.
+2. Stay there for about 25 seconds, while Netfox reads the signal and the link rate and pings the router.
+3. Read the verdict, then go to the next room.
+
+{/* SCREENSHOT TO ADD: /screenshot-wifi-rooms.png
+    The Rooms section of the same page, in Demo Mode with sample data: the 5 GHz table with
+    Good, Fair and Weak rooms, the 2.4 GHz table under it with the room reached through
+    another access point, and the line that suggests a repeater or mesh node.
+    Suggested alt: "Rooms: each tested room with its signal, link rate, router and verdict,
+    one table for each band" */}
+
+| Verdict | Signal above the noise |
+|---|---|
+| **Good** | 25 dB and up |
+| **Fair** | 15 to 24 dB |
+| **Weak** | Under 15 dB |
+
+Each room also shows its signal in dBm, the best link rate it reached, the channel, how long the router took to answer and how many pings were lost.
+
+### Comparing the rooms
+
+Rooms are compared within one band only: 6, 5 and 2.4 GHz each have a table of their own, the strongest room first. 2.4 GHz reaches further and 5 GHz runs faster, so their numbers don't line up.
+
+When two or more rooms come out weak, Netfox names them and suggests a repeater or a mesh node partway to the router. A single weak room gets no advice.
+
+Some readings are kept apart:
+
+- **No verdict.** If the access point, the band or the channel changes during the test, one number would mix two links. Netfox says which of them changed, and gives no verdict.
+- **Another access point.** A room served by a different access point than most is marked. This one needs [Location access](#location-permission).
+- **More than 30 days old.** The reading turns grey, goes last and counts for no advice. Test the room again before you rely on it.
+
+The menu on each room has **Test Again**, which replaces its reading, **Rename…** and **Delete…**. The page shows only the rooms of the network you're on.
+
+### When a test doesn't run
+
+A test doesn't start on a cable or off Wi-Fi. It stops, and saves nothing, if the network changes, a cable is plugged in or the Mac goes to sleep.
+
+A desktop Mac can run it too, but it measures only the spot it stands in, and the page says so.
+
+<Callout type="info">
+This is not a heat map, and it draws no floor plan. A reading is about this Mac, in that spot, at that moment. Another device has another antenna, and can do better or worse in the same room.
+</Callout>
 
 ## The network list
 
-Above the list, **Networks around you** sits over the network you're on: its name, its band and its signal, the way Devices shows your public IP. The list itself scrolls beneath that header, and the line between the list and the details can be dragged to make the list wider or narrower; Netfox remembers the width.
+Above the list, **Networks around you** sits over **[This Mac's Wi-Fi](#this-macs-wi-fi)**, in the place where Devices shows your public IP. The list itself scrolls beneath that header, and the line between the list and the details can be dragged to make the list wider or narrower; Netfox remembers the width.
 
 Each row in the list shows:
 
@@ -90,7 +189,7 @@ A live chart of RSSI samples over time, with optional noise overlay when the rad
 
 ### Is my Wi-Fi the problem?
 
-For the network you're connected to, the panel answers that in a sentence rather than leaving you to read the numbers. It combines the signal-to-noise ratio with who else is using your stretch of spectrum, and says which of the two is the problem:
+For the network you're connected to, the panel answers that in a sentence rather than leaving you to read the numbers. It combines the signal-to-noise ratio with who else is using your stretch of spectrum, and says which of the two is the problem. It speaks of this moment; for the last 24 hours, see [This Mac's Wi-Fi](#this-macs-wi-fi).
 
 - **Your Wi-Fi looks fine** — good signal, and nothing on the channel loud enough to compete.
 - **This channel is busy** — other networks share the spectrum and take turns with you for airtime. That shows up as stalls rather than as low speed.
@@ -140,6 +239,8 @@ Opening a hidden network now says this in the app too, rather than leaving it as
 
 <Callout type="info">
 Wi-Fi SSIDs are sensitive — they often double as the household surname or contain location hints. **Demo Mode** (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd>) masks every SSID to a generic `Network #N` label and the BSSID to its vendor OUI + masked tail. Country code is left visible — it's not identifying.
+
+The [rooms you tested](#testing-your-rooms) become `Room #1`, `Room #2` and so on, and no room can be tested until you turn Demo Mode off. The day's score stays, since it names nothing. With [sample data](/docs/settings#demo-mode) on, the day and the rooms are invented.
 </Callout>
 
 ## What it can't see
@@ -153,4 +254,6 @@ Two natural limits:
 
 Channel occupancy, the congestion verdict and neighbour interference **shipped in 0.17.0** and are described above. Hidden networks now count toward the congestion picture as well, since an access point that withholds its name occupies spectrum exactly like one that publishes it.
 
-What's still ahead on this tool: per-channel occupancy shown across the whole band rather than only for the network you're on, and signal-strength history long enough to show a pattern over days. See the [Roadmap](/docs/roadmap) for the full plan.
+The [score of the last 24 hours](#this-macs-wi-fi) and the [room test](#testing-your-rooms) **shipped in 0.65.0**, and are described above too.
+
+What's still ahead on this tool: per-channel occupancy shown across the whole band rather than only for the network you're on, and a history longer than those 24 hours, to show a pattern over days. See the [Roadmap](/docs/roadmap) for the full plan.
