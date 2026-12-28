@@ -38,7 +38,7 @@ Netfox is organised as a left tool sidebar with six entries, mirroring the way y
 |---|---|
 | [**Overview**](/docs/tools/overview) | Landing dashboard — devices, risk posture, public IP, alerts inbox at a glance |
 | [**Suggestions**](/docs/tools/suggestions) | What is worth a look on this network, and why: a slow cable, a crowded channel, a device that keeps dropping off |
-| [**Wi-Fi**](/docs/tools/wifi) | Every wireless network your Mac can see, signal history, channel, security |
+| [**Wi-Fi**](/docs/tools/wifi) | Every wireless network your Mac can see, signal history, channel, security, and a score for your own over the last 24 hours |
 | [**Devices**](/docs/tools/devices) | The LAN device list, with a detail panel per device |
 | [**Security**](/docs/tools/security) | Port-probe results + risk badges per reachable device, with a one-click *Scan All Devices* |
 | [**Optimization**](/docs/tools/optimization) | Preview of the modules still to come (Bandwidth monitor, Speed test) |
@@ -71,11 +71,11 @@ If you ever miss the prompt, an in-app banner reappears with a one-click link to
 
 ### Allowing Wi-Fi network access
 
-The first time you open the **Wi-Fi** tool, it asks for **Location access** — that's how SSID details are exposed at the system level. Its **Grant Access** button takes you to **System Settings → Privacy & Security → Location Services**, where you switch Netfox on. Netfox uses location *only* to read the Wi-Fi neighbour list; it doesn't track or store your physical location.
+macOS shows the names of nearby networks only to apps with **Location access**, so the first time you open the **Wi-Fi** tool, it asks for that in the list's place. **Open Location Settings** takes you to **System Settings → Privacy & Security → Location Services**, where you switch Netfox on: the scan starts immediately. Netfox uses location *only* to read the networks around you and the access point this Mac is on; it doesn't track or store your physical location.
 
 ![Netfox Wi-Fi tool](/screenshot-wifi.png)
 
-If access is off, the Wi-Fi tool shows a one-click *Open Location Settings* button and waits — flip the toggle and the scan starts immediately.
+You can also leave it off. Only the list needs it: [This Mac's Wi-Fi](/docs/tools/wifi#this-macs-wi-fi), with the score of your last 24 hours and [a test for each room](/docs/tools/wifi#testing-your-rooms), works without it.
 
 ## The Devices tool
 
@@ -123,7 +123,7 @@ Three things happen as the window narrows:
 
 - **Below 720 points wide the tool sidebar retracts.** Nothing is lost: the six tools stay on the **View** menu, each with its own number (<Kbd>⌘</Kbd> <Kbd>1</Kbd> to <Kbd>⌘</Kbd> <Kbd>6</Kbd>), and the sidebar button in the toolbar brings it back at any size.
 - **Where two panels cannot both fit, you get one at a time.** In **Devices** and **Wi-Fi**, picking a row opens its detail across the whole window with an **All devices** / **All networks** link back to the list — instead of a list and a detail squeezed until neither reads.
-- **Smaller still, each tool becomes a widget.** Not a shrunken page: the figures that matter, all on screen at once, with nothing to scroll and nothing overlapping. The Overview shows its summary cards, Devices leads with whatever needs attention, Wi-Fi with the network you are on and then the strongest one nearby, and Security with the risk tally.
+- **Smaller still, each tool becomes a widget.** Not a shrunken page: the figures that matter, all on screen at once, with nothing to scroll and nothing overlapping. The Overview shows its summary cards, Devices leads with whatever needs attention, Wi-Fi with the network you are on, its score for the last 24 hours and then the strongest one nearby, and Security with the risk tally.
 
 ![Devices as a widget — what needs attention first, then as many rows as fit](/screenshot-widget-devices.png)
 

@@ -7,7 +7,7 @@ import { Callout } from '@/components/docs';
 
 # AI Assistants
 
-You are in the middle of something with your coding agent, and it asks what `192.168.1.57` is, or starts a dev server and never says that the whole Wi-Fi can open it. Netfox already knows both. With **Allow AI assistants** on, the assistant can ask it, and you get an answer about *your* network instead of a general one.
+You are in the middle of something with your coding agent, and it asks what `192.168.1.57` is, or starts a dev server and never says that the whole Wi-Fi can open it. Netfox already knows both. With **Allow AI assistants and Raycast** on, the assistant can ask it, and you get an answer about *your* network instead of a general one.
 
 There are three ways in, and all of them read the same thing:
 
@@ -21,9 +21,11 @@ All of this is **off by default**. While it is off, Netfox answers nobody, and n
 
 ## Turning it on
 
-![Settings, Integrations: the Allow AI assistants switch, the netfox command and the Agent Skills, ready to install](/screenshot-settings-ai-assistants.png)
+![Settings, Integrations: the Allow AI assistants and Raycast switch, the netfox command and the Agent Skills, ready to install](/screenshot-settings-ai-assistants.png)
 
-Open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and switch **Allow AI assistants** on. Two more sections appear under it, **Command and Skill** and **Connect over MCP**. Install only what you need.
+Open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and switch **Allow AI assistants and Raycast** on. Two more sections appear under it, **Command and Skill** and **Connect over MCP**. Install only what you need.
+
+Raycast is in the name because the same switch will serve a Netfox extension for it. There is none to install yet.
 
 Netfox has to be open to answer. Its [menu bar](/docs/menu-bar) icon is enough: the window can stay closed.
 
@@ -111,7 +113,7 @@ Only what Netfox already knows:
 - **The latest alerts**
 - **Your Wi-Fi and your links** — the network's name, channel, signal and security with Netfox's verdict, the speed of the cable, the router's address and how fast it answers
 
-It cannot read your public IP address, the [Suggestions](/docs/tools/suggestions) list, a [connection check](/docs/tools/overview#check-my-connection) or your saved reports.
+It cannot read your public IP address, the [Suggestions](/docs/tools/suggestions) list, a [connection check](/docs/tools/overview#check-my-connection), the score of [this Mac's Wi-Fi](/docs/tools/wifi#this-macs-wi-fi) and the rooms you tested, or your saved reports.
 
 **It reads, and that is all.** A question scans nothing, sends nothing on your network and changes nothing, on a device or in Netfox. If a device's ports were never scanned, the answer says so, and only you can start the scan.
 
