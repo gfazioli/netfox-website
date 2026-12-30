@@ -2,7 +2,7 @@
  * The Netfox Tutorials on the app's YouTube channel, in the playlist's order.
  *
  * A docs page shows one with `<Tutorial n={1} />`, in the section that covers
- * what the film does. The films go public one at a time (Mondays,
+ * what the film does. The first ten went public one at a time (Mondays,
  * Wednesdays and Fridays at 17:00 CET until 2 December 2026); before `published` a
  * film is private, and an embed of it says "Video unavailable". So each one
  * joins its page on the day it goes out, and `Tutorial.test.tsx` refuses a
@@ -125,6 +125,15 @@ export const TUTORIALS: TutorialFilm[] = [
       "Netfox stays in the menu bar even when its window is closed. In this tutorial, open its panel to read your network at a glance, watch your Mac's live traffic, and choose the icon you prefer.",
     seconds: 71.1,
     published: '2026-12-02T17:00:00+01:00',
+  },
+  {
+    n: 11,
+    id: 'byEFFAUodMw',
+    title: 'Your network in Raycast: who is 192.168.1.57?',
+    summary:
+      'Who is 192.168.1.57? In this tutorial, ask from Raycast: install the free Netfox extension, let Netfox answer it, find a device by the end of its address, check whether the server you just started can be reached from your network, and see which devices joined since you last looked.',
+    seconds: 103.3,
+    published: '2026-12-30T19:54:53+01:00',
   },
 ];
 
