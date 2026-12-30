@@ -1,0 +1,91 @@
+---
+title: "Netfox for Raycast: devices, open ports and what is new"
+description: "The free Raycast extension for Netfox: Devices, New Devices, Exposed Services, This Mac's Listeners and @netfox in Raycast AI. It needs the Netfox app."
+---
+
+import { Callout } from '@/components/docs';
+
+# Netfox for Raycast
+
+*What is 192.168.1.57? Who joined since yesterday? Can the whole Wi-Fi open the server I just started?* The quick questions, answered without leaving the keyboard.
+
+The extension is free, in the [Raycast Store](https://www.raycast.com/Undolog/netfox). It is a companion to the app, not a replacement: it shows in Raycast what Netfox already knows about your network, and it has nothing to show without it.
+
+![Netfox's Devices command in Raycast: the devices online with a shield or a warning for their risk, and beside the list one device in full, with its address, maker, model, services, risk and why, and open ports](/screenshot-raycast-devices.png)
+
+## Installing it
+
+1. [Download Netfox](/download) and open it: [Getting Started](/docs/getting-started).
+2. In Netfox, open **Settings → Integrations** (<Kbd>⌘</Kbd> <Kbd>,</Kbd>) and turn on **Allow AI assistants and Raycast**. Nothing else has to be installed there.
+3. Install the extension from the [Raycast Store](https://www.raycast.com/Undolog/netfox).
+4. In Raycast, run **Devices**.
+
+<Callout type="info">
+The switch is **off by default**, and while it is off the extension gets no answer. It is the same switch the [AI assistants](/docs/ai-assistants) use: turning it on lets them ask too, if you have connected one.
+</Callout>
+
+It needs Netfox 0.64 or later, where the switch is called **Allow AI assistants**. Keep Netfox open: its [menu bar](/docs/menu-bar) icon is enough, the window can stay closed. When Netfox is closed, missing, too old or not allowed to answer, each command says which, and what to do about it.
+
+## Devices
+
+Every device Netfox knows, online or not. Search by any part of a name, an address, a maker, a kind or a service: `1.57`, `canon`, `aa-bb-cc`. The menu beside the search narrows the list to the ones online, at risk, or not scanned.
+
+<Kbd>↵</Kbd> opens a device in full: the findings with what to do about them, what each open port said of itself, and its history.
+
+![One device opened in Raycast: Telnet exposed and HTTP without HTTPS among its findings, its four open ports, and beside them why Telnet is a risk and what to do](/screenshot-raycast-device.png)
+
+From the same list you can open a device's web page, connect to it with SSH (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>T</Kbd>), and copy its IP address (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>C</Kbd>) or its MAC address (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>M</Kbd>).
+
+## New Devices
+
+What joined your network since the last time you looked, and under it what joined before. Opening the command is the look: close it, open it again within ten minutes, and the same devices are still marked as new.
+
+![Netfox's New Devices command in Raycast: four devices new since the day before, then the ones that joined earlier, latest first](/screenshot-raycast-new-devices.png)
+
+**New Devices Menu Bar** keeps that number in the menu bar, with the names behind it and Netfox's latest alerts. It asks Netfox every five minutes, and each time you open it. Leave it always there, or show it only when a device is new.
+
+## Exposed Services
+
+The devices at risk with the reason, worst first, and every open port with the devices that answer on it.
+
+![Netfox's Exposed Services command in Raycast: six devices at risk with how many findings each has, then the open ports with how many devices answer, and beside them why a printer's web page without HTTPS is a risk](/screenshot-raycast-exposed-services.png)
+
+## This Mac's Listeners
+
+The ports your own programs listen on, read as you ask: which ones another device can reach, and which ones only this Mac can. It is the answer to *did I just open my dev server to the whole Wi-Fi?* The macOS firewall is not checked, and the command says so. [The guide](/docs/guides/dev-server-reachable-from-lan) has the longer version.
+
+![Netfox's This Mac's Listeners command in Raycast: five ports the network can reach, port 3000 of a node process selected, and one only this Mac can](/screenshot-raycast-listeners.png)
+
+## Ask @netfox
+
+In Raycast AI, `@netfox` answers from the same readings:
+
+- "What is 192.168.1.57?"
+- "Who joined my network this week?"
+- "Is anything on my network a risk?"
+- "Can other people on the Wi-Fi reach the server I just started on port 3000?"
+- "Any alerts today?"
+
+Every tool is read-only.
+
+## What it does not know, it says
+
+A device whose ports were never scanned has no risk to show: it reads **Not Scanned**, never *safe*. Scan it in Netfox and it gets one.
+
+When Netfox is closed, Devices, New Devices and Exposed Services show its last answer, with how old it is on the first row. This Mac's ports are never shown old: an hour later the answer could be wrong.
+
+## Preferences
+
+- **SSH User**: the name to connect with. Leave it empty to use your own, or the one in your SSH configuration.
+- **New Devices Menu Bar**: show the icon only when a device is new.
+
+## Privacy
+
+- **It scans nothing.** The extension asks the Netfox on your Mac what it already knows. It sends nothing on your network and changes nothing, on a device or in Netfox.
+- **It sends nothing off your Mac.** When you ask `@netfox`, though, Raycast AI receives what the tool returns, names, addresses and open ports included, as with any AI extension.
+- **The last answer stays in Raycast's encrypted storage.** Turn the switch off in Netfox and it is hidden, then deleted, the next time the extension asks while Netfox is open.
+- With [Demo Mode](/docs/settings#demo-mode) on, names and MAC addresses arrive already masked.
+
+[Privacy](/docs/privacy) covers the app.
+
+New to Raycast? <a href="https://raycast.com/?via=undolog" rel="sponsored noopener">Get Raycast</a> (affiliate link).
