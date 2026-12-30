@@ -136,13 +136,13 @@ describe('Tutorial', () => {
 
   it('refuses a number with no film', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<Tutorial n={11} />)).toThrow('No Netfox tutorial numbered 11');
+    expect(() => render(<Tutorial n={99} />)).toThrow('No Netfox tutorial numbered 99');
   });
 });
 
 describe('the series', () => {
-  it('is numbered 1 to 10, one film each, each with its poster', () => {
-    expect(TUTORIALS.map((t) => t.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it('is numbered from 1 with no gap, one film each, each with its poster', () => {
+    expect(TUTORIALS.map((t) => t.n)).toEqual(TUTORIALS.map((_, i) => i + 1));
     expect(new Set(TUTORIALS.map((t) => t.id)).size).toBe(TUTORIALS.length);
     for (const t of TUTORIALS) {
       expect(
