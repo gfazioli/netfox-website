@@ -28,9 +28,11 @@ Netfox itself sends nothing else outside your network. It has no analytics, no c
 
 ### What an AI assistant you connect can read
 
-**Settings → Integrations → Allow AI assistants and Raycast** lets an AI assistant or a coding agent on this Mac ask Netfox about your network. The same switch lets [Netfox for Raycast](/docs/raycast) ask, the extension you can install from the Raycast Store. It is off by default, and while it is off nobody gets an answer.
+**Settings → Integrations → Allow AI assistants and Raycast** lets an AI assistant or a coding agent on this Mac ask Netfox about your network. The same switch covers [Netfox for Raycast](/docs/raycast), the free extension in the Raycast Store. It is off by default, and while it is off nobody gets an answer.
 
 With it on, an assistant you use can read what Netfox knows: your devices with their names, makers, addresses (IP and MAC), services and recent history, their open ports and the risks found on them, the ports this Mac listens on and the programs behind them, the latest alerts, and your Wi-Fi network's name, channel and signal with the state of your links. It can only read, and it cannot read your public IP address, the suggestions, a connection check, the score of this Mac's Wi-Fi, the rooms you tested or your saved reports.
+
+The Raycast extension keeps Netfox's last answer on your Mac, in Raycast's encrypted storage. It sends nothing anywhere by itself: when you ask `@netfox`, Raycast AI receives what the tool returns.
 
 Netfox sends none of this to anyone. **The assistant does: it passes what it reads to its AI provider**, as it does with everything else you give it, and that provider's own privacy policy applies. In [Demo Mode](/docs/settings#demo-mode) the names and hardware addresses it gets are masked, while the local IPv4 addresses stay. Only programs running on this Mac under your own account can ask, only while Netfox is open, and Netfox does not save who asked. The details are on the [AI Assistants](/docs/ai-assistants) page.
 
