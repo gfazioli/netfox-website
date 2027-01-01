@@ -78,14 +78,14 @@ const commands: Row[] = [
   },
   {
     title: 'Exposed Services',
-    body: 'The devices at risk and why, worst first, then each open port and who answers on it.',
+    body: 'The devices at risk and why, worst first, then each open port and the devices that answer on it.',
     icon: IconLockOpen,
     accent: 'var(--mantine-color-pink-5)',
     href: '/docs/raycast#exposed-services',
   },
   {
     title: 'This Mac’s Listeners',
-    body: 'The ports your own programs listen on, and which ones another device can reach.',
+    body: 'The ports your programs listen on, and which another device can reach, firewall aside.',
     icon: IconEar,
     accent: 'var(--mantine-color-blue-5)',
     href: '/docs/raycast#this-macs-listeners',
@@ -114,21 +114,17 @@ const needs: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: 'A switch, turned on',
+    title: 'One switch in Netfox',
     body: (
       <>
-        In Netfox, Settings → Integrations → <strong>Allow AI assistants and Raycast</strong>. It is
-        off by default. In 0.64 it is called Allow AI assistants.
+        Open Settings → Integrations and turn on <strong>Allow AI assistants and Raycast</strong>.
+        It is off by default.
       </>
     ),
   },
   {
     title: 'Raycast 2',
-    body: 'It runs on macOS Tahoe with Apple silicon.',
-  },
-  {
-    title: 'Raycast Pro, to ask @netfox',
-    body: 'Raycast AI is part of Raycast Pro.',
+    body: 'It runs on macOS Tahoe with Apple silicon. To ask @netfox you also need Raycast AI, part of Raycast Pro.',
   },
 ];
 
