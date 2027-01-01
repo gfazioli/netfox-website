@@ -25,6 +25,13 @@ export interface TutorialFilm {
   seconds: number;
   /** When the film went (or goes) public, with its offset. */
   published: string;
+  /**
+   * The film's subtitles are in its picture: 01 to 10, made before the films
+   * shipped them as files beside the video (the author's rule, 2026-12-01). The
+   * player turns YouTube's own captions off for these, or the words show twice;
+   * a film without it keeps them, as the viewer has them set.
+   */
+  burnedIn?: true;
 }
 
 /**
@@ -44,6 +51,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Some devices on your network never say what they are. In this first Netfox tutorial, give one a name and a kind, so your device list reads the way you think of it.',
     seconds: 63.4,
     published: '2026-11-11T11:09:00+01:00',
+    burnedIn: true,
   },
   {
     n: 2,
@@ -53,6 +61,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Every row in the Devices list is one machine on your network. In this Netfox tutorial, learn what a row tells you, then narrow the list with the status filter and with search.',
     seconds: 80.1,
     published: '2026-11-13T11:55:00+01:00',
+    burnedIn: true,
   },
   {
     n: 3,
@@ -62,6 +71,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Some devices never announce themselves, so Netfox cannot hear them. In this tutorial, run a sweep from the Devices toolbar so those silent devices show up in the list.',
     seconds: 82.8,
     published: '2026-11-16T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 4,
@@ -71,6 +81,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Click a device in the Devices list and its detail panel opens. In this Netfox tutorial, read what the header, the General tab and the History tab say about one device on your network.',
     seconds: 84.5,
     published: '2026-11-18T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 5,
@@ -80,6 +91,7 @@ export const TUTORIALS: TutorialFilm[] = [
       "Netfox can try the common ports on one device and show which ones answer. In this Netfox tutorial, probe a printer's ports from the Devices tool, then read which are open and what the shield on a port means.",
     seconds: 84.3,
     published: '2026-11-20T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 6,
@@ -89,6 +101,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Netfox can check every device on your network for open services. In this tutorial, run a scan from the Security tool, then read the result by device and by service.',
     seconds: 84.0,
     published: '2026-11-23T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 7,
@@ -98,6 +111,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Netfox can tell you the moment a device it has never seen joins your network. In this tutorial, see the alert, read it in the inbox, and mute the alerts for a device you trust.',
     seconds: 82.4,
     published: '2026-11-25T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 8,
@@ -107,6 +121,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'The Overview is the first thing Netfox shows. In this tutorial, read it in four questions: which network you are on, whether the link is good, whether anything is being dropped, and where a delay starts.',
     seconds: 73.8,
     published: '2026-11-27T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 9,
@@ -116,6 +131,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'When a video stalls, is the Wi-Fi to blame? In this tutorial, use the Netfox Wi-Fi tool to see the networks around you, which ones share your channel, and what Netfox says about your own.',
     seconds: 82.3,
     published: '2026-11-30T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 10,
@@ -125,6 +141,7 @@ export const TUTORIALS: TutorialFilm[] = [
       "Netfox stays in the menu bar even when its window is closed. In this tutorial, open its panel to read your network at a glance, watch your Mac's live traffic, and choose the icon you prefer.",
     seconds: 71.1,
     published: '2026-12-02T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 11,
