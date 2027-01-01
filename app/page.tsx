@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { fetchReleaseCadence } from '@/components/ReleaseCadence/fetch-release-cadence';
+import { RaycastFilm } from '@/components/RaycastSection/RaycastFilm';
 import { Welcome } from '@/components/Welcome/Welcome';
 import config from '@/config';
 
@@ -45,5 +46,5 @@ export default async function HomePage() {
   // No <main> here: the docs engine's shell renders the page inside its
   // `AppShell.Main`, the skip link's target, on every page. (On Nextra the home
   // page had none until the 2026-09-29 audit gave it one.)
-  return <Welcome cadence={cadence} />;
+  return <Welcome cadence={cadence} raycastFilm={<RaycastFilm />} />;
 }

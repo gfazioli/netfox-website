@@ -26,9 +26,9 @@ const techPills = [
 /**
  * Inner content only. The outer `Box pos="relative"` and the `Scene`
  * composition (mesh + aurora + noise) live in `Welcome.tsx`, because
- * this section visually shares one continuous Scene with the "Get
- * Started" CTA that immediately follows. Splitting the scenes across
- * two components produced a visible seam between sections.
+ * this section visually shares one continuous Scene with the Raycast
+ * section and the "Get Started" CTA that follow. Splitting the scenes
+ * across components produced a visible seam between sections.
  */
 export function BuiltForMacSection() {
   // The heading lifts in, the 100 rolls up from zero, and the pills pop in one
