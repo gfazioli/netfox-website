@@ -108,6 +108,24 @@ describe('Tutorial', () => {
     expect(unloads()).toEqual([]);
   });
 
+  it('leaves YouTube’s captions alone on a film that has its words nowhere else', () => {
+    // 11 ships its subtitles as files beside the video; the picture carries none.
+    const { container } = render(<Tutorial n={11} />);
+    fireEvent.click(screen.getByRole('link', { name: /Play Netfox Tutorial 11/ }));
+    const frame = container.querySelector('iframe')!;
+    const post = jest.spyOn(frame.contentWindow!, 'postMessage').mockImplementation(() => {});
+    later(600);
+    for (const data of [CAPTIONS, PLAYS, CAPTIONS]) {
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', { data: JSON.stringify(data), source: frame.contentWindow })
+        );
+      });
+    }
+    expect(post).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(frame);
+  });
+
   it('lets a click with a modifier open YouTube, as the reader asked', () => {
     const { container } = render(<Tutorial n={1} />);
     const link = screen.getByRole('link', { name: /Play Netfox Tutorial 01/ });
@@ -134,6 +152,12 @@ describe('Tutorial', () => {
     );
   });
 
+  it('leaves the description to the film’s own page where it is told to', () => {
+    const { container } = render(<Tutorial n={1} describe={false} />);
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.querySelector('figcaption')).toBeInTheDocument();
+  });
+
   it('refuses a number with no film', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Tutorial n={99} />)).toThrow('No Netfox tutorial numbered 99');
@@ -149,6 +173,14 @@ describe('the series', () => {
         existsSync(join(ROOT, 'public', 'tutorials', `netfox-tutorial-${twoDigits(t.n)}.jpg`))
       ).toBe(true);
     }
+  });
+
+  it('says which films have their subtitles in the picture: 01 to 10, and no film after them', () => {
+    // A later film ships them as files: with the flag (copied from 10's entry)
+    // it would lose YouTube's captions, the only words it has.
+    expect(TUTORIALS.filter((t) => t.burnedIn).map((t) => t.n)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    ]);
   });
 
   it('goes out in order, on dates a browser can read', () => {
