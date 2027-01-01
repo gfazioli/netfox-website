@@ -1,0 +1,235 @@
+/*
+ * The Raycast extension on the home page. The launcher is Raycast's own window
+ * on the night: the ground TerminalSection's panes use (--nf-night), the
+ * page's hairline, and the fox's amber for the caret and the selection.
+ * Nothing in it moves at rest.
+ */
+.section {
+  /* Over the Scene it shares with the two sections around it (Welcome.tsx). */
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: var(--app-shell-header-height, 4rem);
+}
+
+/* The launcher's width and the gap are in the film's `sizes` too (RaycastFilm.tsx). */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.launcher {
+  padding-bottom: rem(8px);
+  border: 1px solid var(--nf-rule);
+  border-radius: var(--mantine-radius-lg);
+  background: color-mix(in srgb, var(--nf-night) 82%, transparent);
+  box-shadow: 0 rem(28px) rem(56px) rem(-28px) rgb(0 0 0 / 70%);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: rem(10px);
+  padding: rem(13px) rem(16px);
+  border-bottom: 1px solid var(--nf-rule);
+  font-size: rem(17px);
+  line-height: 1.3;
+}
+
+.search img {
+  display: block;
+  border-radius: rem(5px);
+}
+
+/* A static caret: it does not blink. */
+.caret {
+  width: 1.5px;
+  height: rem(20px);
+  margin-left: rem(-8px);
+  background: var(--nf-amber);
+}
+
+.searchHint {
+  margin-left: auto;
+  color: var(--mantine-color-dimmed);
+  font-size: rem(13px);
+}
+
+.group {
+  margin: 0;
+  padding: rem(10px) rem(16px) rem(4px);
+  color: var(--mantine-color-dimmed);
+  font-size: rem(12px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: rem(12px);
+  margin: 0 rem(8px);
+  padding: rem(9px) rem(8px);
+  border-radius: rem(10px);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.rowTitle {
+  display: block;
+  font-size: rem(15px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rowBody {
+  display: block;
+  margin-top: 1px;
+  color: var(--mantine-color-dimmed);
+  font-size: rem(14px);
+  line-height: 1.45;
+}
+
+.rowGo {
+  color: var(--nf-amber);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+/* The selection: the first row at rest, as Raycast opens on one; then
+   whichever row the pointer or the keyboard is on. */
+.row[data-selected],
+.row:hover,
+.row:focus-visible {
+  background: rgb(252 159 27 / 13%);
+}
+
+.row[data-selected] .rowGo,
+.row:hover .rowGo,
+.row:focus-visible .rowGo {
+  opacity: 1;
+}
+
+.launcher:hover .row[data-selected]:not(:hover),
+.launcher:focus-within .row[data-selected]:not(:focus-visible, :hover) {
+  background: none;
+}
+
+.launcher:hover .row[data-selected]:not(:hover) .rowGo,
+.launcher:focus-within .row[data-selected]:not(:focus-visible, :hover) .rowGo {
+  opacity: 0;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--nf-amber);
+  outline-offset: -2px;
+}
+
+/* The film, and the one action under it. */
+.side {
+  min-width: 0;
+}
+
+/* The docs give the figure room above and below (app/global.css); the grid does here. */
+.film figure {
+  margin: 0;
+}
+
+/* In the docs the article colours its links. */
+.film figcaption a {
+  color: var(--mantine-color-anchor);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(12px) rem(20px);
+  margin-top: rem(24px);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    flex-direction: column;
+  }
+}
+
+.needs {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--nf-rule);
+}
+
+.needs strong {
+  color: var(--mantine-color-text);
+  font-weight: 700;
+}
+
+.needs a {
+  white-space: nowrap;
+}
+
+.needsList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: rem(20px) rem(28px);
+  margin: rem(20px) 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.needTitle {
+  display: block;
+  font-size: rem(15px);
+  line-height: 1.35;
+}
+
+.needBody {
+  display: block;
+  margin-top: rem(4px);
+  color: var(--mantine-color-dimmed);
+  font-size: rem(14px);
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A phone: the row keeps its words, and drops what only a pointer shows. */
+@media (max-width: $mantine-breakpoint-sm) {
+  .searchHint,
+  .rowGo {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-inline: rem(4px);
+  }
+}

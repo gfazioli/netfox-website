@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import NextImage from 'next/image';
 import Link from 'next/link';
 import { Scene } from '@gfazioli/mantine-scene';
@@ -48,6 +49,7 @@ import { ProblemSection } from '../ProblemSection/ProblemSection';
 import { TerminalSection } from '../TerminalSection/TerminalSection';
 import { SolutionSection } from '../SolutionSection/SolutionSection';
 import { BuiltForMacSection } from '../BuiltForMacSection/BuiltForMacSection';
+import { RaycastSection } from '../RaycastSection/RaycastSection';
 import { AccentCard, GradientIcon } from '../AccentCard/AccentCard';
 import accentClasses from '../AccentCard/AccentCard.module.css';
 import { Reveal } from '../Motion/Reveal';
@@ -228,8 +230,16 @@ const features = [
  * and date ship inside the initial HTML. It defaults to the config-derived
  * fallback, which keeps the strip rendering in tests and on any path that
  * mounts the hero without the server fetch.
+ *
+ * `raycastFilm` is `<RaycastFilm />`, which says why the page hands it in.
  */
-export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cadence }) {
+export function Welcome({
+  cadence = fallbackReleaseCadence(),
+  raycastFilm,
+}: {
+  cadence?: Cadence;
+  raycastFilm: ReactNode;
+}) {
   return (
     <>
       {/* ─── Hero ─── */}
@@ -596,13 +606,13 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
         </Container>
       </Box>
 
-      {/* ─── Built for macOS  ⇣  Get Started CTA — one continuous Scene ─── */}
+      {/* ─── Built for macOS  ⇣  In Raycast  ⇣  Get Started CTA — one continuous Scene ─── */}
       {/*
-        These two sections share a single canvas with one Scene
-        composition: one mesh in the icon's colours spans both halves
+        These three sections share a single canvas with one Scene
+        composition: one mesh in the icon's colours spans them all
         (the fox's orange on top where "Built for macOS" sits, the
         plate's indigo below where the CTA sits), and Noise adds texture
-        across the whole canvas. One Scene rather than two, because
+        across the whole canvas. One Scene rather than several, because
         splitting it produced a visible seam between the sections.
       */}
       <Box pos="relative" className="nf-feather" style={{ overflow: 'hidden' }}>
@@ -627,10 +637,12 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
 
         <BuiltForMacSection />
 
-        {/* CTA sits in the lower half of the shared canvas, where the
+        <RaycastSection film={raycastFilm} />
+
+        {/* CTA sits at the foot of the shared canvas, where the
             plate's periwinkle and indigo take over from the warm
             top. The extra `py={80}` separates it from the
-            BuiltForMac content above. */}
+            content above. */}
         <Box pos="relative" py={80}>
           <Container size="lg" pos="relative" style={{ zIndex: 1 }}>
             <Reveal variant="rise">

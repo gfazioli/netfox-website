@@ -5,14 +5,14 @@ import { Welcome } from './Welcome';
 
 describe('Welcome component', () => {
   it('renders the hero title', () => {
-    render(<Welcome />);
-    expect(screen.getByText(/^your network,/i)).toBeInTheDocument();
+    render(<Welcome raycastFilm={null} />);
+    expect(screen.getByText(/^your network,/i, { selector: 'h1' })).toBeInTheDocument();
   });
 
   it('places the hero glows from the top in rem, never as a share of the height (#158)', () => {
     // The section grows while the page arrives, and a glow at a % of its
     // height moves with it: up to 0.6 of layout shift on a phone.
-    const { container } = render(<Welcome />);
+    const { container } = render(<Welcome raycastFilm={null} />);
     const glows = [...container.querySelectorAll<HTMLElement>('.nf-home .mantine-Scene-glow')];
     expect(glows.map((glow) => glow.style.top)).toEqual([
       'var(--nf-glow-high-top)',

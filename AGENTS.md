@@ -50,6 +50,10 @@ The release newsletter is Netfox's Substack (`config.community.newsletter`, `net
 
 `<Tutorial n={N} />` puts a Netfox Tutorial (the YouTube series, `components/Tutorial/tutorials.ts`) in the docs section that covers it: the poster and a Play pill until clicked, nothing from YouTube before that, a VideoObject in the served HTML. A film is private until its `published` time and an early embed shows "Video unavailable", so each one joins its page on the day it goes out; `Tutorial.test.tsx` fails a page that embeds one sooner. Posters are `public/tutorials/netfox-tutorial-NN.jpg`, 1280x720, through ImageOptim.
 
+- Films 01 to 10 have their subtitles in the picture (`burnedIn: true` in `tutorials.ts`), so the player turns YouTube's own captions off for those. From 11 on the subtitles ship as files beside the video (the author's rule, 2026-12-01): list the film without the flag, and YouTube's captions stay as the viewer has them.
+- **One VideoObject per film, on its docs page.** The home page shows film 11 too (`RaycastSection`) with `describe={false}`: Google takes a video from the page whose subject it is.
+- `RaycastSection` says only what `content/raycast.mdx` says; its test holds the links' anchors and the requirements to that page.
+
 ## Content Guidelines
 
 - All website content is in **English**
